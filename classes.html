@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classes at Biopunk Lab &mdash; Cellsius</title>
+  <meta name="description" content="Hands-on biology classes at Biopunk Lab in San Francisco: DNA, microbes, biomaterials, fungi, bioinformatics and neuroscience. Each class maps to a node on the biotech skill tree.">
+  <meta name="theme-color" content="#00e676">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧫</text></svg>">
+  <meta property="og:title" content="Classes at Biopunk Lab — Cellsius">
+  <meta property="og:description" content="Hands-on biology classes in San Francisco, mapped to the biotech skill tree.">
+  <meta property="og:url" content="https://cellsius.org/classes.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    .filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+    .fchip{background:var(--panel);color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-size:0.85rem;cursor:pointer;font-family:inherit}
+    .fchip:hover{color:var(--green)}
+    .fchip.on{background:var(--green);color:#002014;border-color:var(--green);font-weight:600}
+    .lvl{display:flex;gap:8px;align-items:center;color:var(--muted2);font-size:0.85rem;flex-wrap:wrap}
+    .track{margin-top:44px}
+    .track-head p{color:var(--muted);margin-top:6px}
+    .cls-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:18px}
+    .cls{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:90px}
+    .cls:target{border-color:var(--green);box-shadow:0 0 0 2px var(--green-glow)}
+    .cls h3{font-size:1.08rem;line-height:1.3}
+    .cls-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .price{font-family:'Space Mono',monospace;color:var(--green);font-size:0.95rem}
+    .price{white-space:nowrap;text-align:right} .price small{display:block;color:var(--muted2);font-size:0.72rem}
+    .st{white-space:nowrap;font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;border:1px solid var(--border)}
+    .st-open{color:var(--green)} .st-pilot{color:var(--teal)} .st-partner{color:#ffd166} .st-later{color:var(--muted2)}
+    .cls-meta{color:var(--muted);font-size:0.86rem}
+    .goals{margin:2px 0 0 18px;color:var(--text);font-size:0.9rem;display:flex;flex-direction:column;gap:3px}
+    .nodes{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:0.78rem;color:var(--muted2);margin-top:4px}
+    .node{border:1px solid var(--border);border-radius:999px;padding:3px 9px;color:var(--teal)}
+    .node:hover{border-color:var(--teal)}
+    .cls-foot{color:var(--muted2);font-size:0.78rem;margin-top:auto}
+    .path{counter-reset:p;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+    .path li{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:0.92rem;color:var(--muted)}
+    .path li b{display:block;color:var(--text);margin-bottom:4px}
+    .path li::before{counter-increment:p;content:counter(p);font-family:'Space Mono',monospace;color:var(--green);display:block;margin-bottom:6px}
+    .hide{display:none !important}
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html#top" class="logo"><span class="mark">🧫</span> Cell<b>sius</b></a>
+      <div class="nav-links">
+        <a href="https://biotech-skill-tree.netlify.app/" target="_blank" rel="noopener">Skill Tree ↗</a>
+        <a href="classes.html">Classes</a>
+        <a href="index.html#shop">Shop</a>
+        <a href="index.html#store">Our Kits</a>
+        <a href="learn.html">Learn</a>
+        <a href="about.html" class="cta">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page">
+    <div class="wrap">
+      <span class="eyebrow">Classes &middot; Biopunk Lab, San Francisco</span>
+      <h1>Learn biology <em>at a real bench.</em></h1>
+      <p class="lead">82 hands-on classes in 10 tracks, from your first look at DNA to CRISPR, biomaterials and brain data. Each class maps to nodes on the biotech skill tree, so you always know what comes next. 76 classes run in 2027; the rest come later.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+        <a class="btn btn-primary" href="https://luma.com/biopunk" target="_blank" rel="noopener">See dates &amp; book on Luma ↗</a>
+        <a class="btn btn-ghost" href="#path">Where to start</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="wrap" id="path">
+    <div class="kicker">The path</div>
+    <h2>From first class to your own project</h2>
+    <ol class="path">
+      <li><b>Try it</b>Strawberry DNA, a nature walk or a Spotlight night. Low cost or free.</li>
+      <li><b>Get bench-ready</b>Lab Basics for Creatives is the safety orientation every member takes.</li>
+      <li><b>Learn one core skill</b>Transformation, PCR, microbiology, bioplastics or bioinformatics.</li>
+      <li><b>Go deep</b>A multi-week course: Intro to Synthetic Biology, CRISPR, Biomanufacturing or Bio-Art.</li>
+      <li><b>Start your project</b>Class alumni get a discounted first month of Biopunk Lab access.</li>
+    </ol>
+  </section>
+
+  <section class="wrap" style="margin-top:40px">
+    <div class="kicker">Browse</div>
+    <div class="filters" id="filters"><button class="fchip on" data-f="all">All</button><button class="fchip" data-f="F">Foundations &amp; Lab Skills</button><button class="fchip" data-f="M">Molecular Biology &amp; Genetic Engineering</button><button class="fchip" data-f="X">Microbiology &amp; Microbial Ecology</button><button class="fchip" data-f="B">Biomaterials &amp; Biodesign</button><button class="fchip" data-f="P">Plants &amp; Fungi</button><button class="fchip" data-f="C">Computational Biology</button><button class="fchip" data-f="N">Neuroscience</button><button class="fchip" data-f="A">Automation &amp; Hardware</button><button class="fchip" data-f="H">Health, Society &amp; Speculative Design</button><button class="fchip" data-f="E">Community Programs</button></div>
+    <div class="lvl">Level:
+      <button class="fchip on" data-l="all">Any</button><button class="fchip" data-l="Beginner">Beginner</button><button class="fchip" data-l="Intermediate">Intermediate</button><button class="fchip" data-l="Advanced">Advanced</button>
+    </div>
+  </section>
+
+  <section class="wrap track" id="track-F" data-track="F">
+    <div class="track-head"><div class="kicker">9 classes</div><h2>Foundations &amp; Lab Skills</h2><p>Bench basics: pipettes, plates, gels and safe habits. Start here.</p></div>
+    <div class="cls-grid">
+      <article class="cls" id="lab-basics-creatives" data-track="F" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q1 2027</span><span class="price">$55 <small>($41 members)</small></span></div>
+        <h3>Lab Basics for Creatives</h3>
+        <p class="cls-meta">1 &times; 2.5 h &middot; Beginner &middot; Wet lab &middot; up to 10 people</p>
+        <ul class="goals"><li>Use a micropipette accurately</li><li>Set up a clean bench and keep it clean</li><li>Know what you may and may not do in a BSL-1 lab</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#micropipette" target="_blank" rel="noopener">micropipette ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#sterile-workspace" target="_blank" rel="noopener">sterile workspace ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#sterile-technique" target="_blank" rel="noopener">sterile technique ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="strawberry-dna" data-track="F" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q1 2027</span><span class="price">$35 <small>($26 members)</small></span></div>
+        <h3>Strawberry DNA Extraction</h3>
+        <p class="cls-meta">1 &times; 1.5 h &middot; Beginner &middot; Wet lab &middot; up to 12 people</p>
+        <ul class="goals"><li>Explain what DNA is and where it sits in a cell</li><li>Extract visible DNA with household reagents</li><li>Link each step to what happens in a real lab extraction</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#dna101" target="_blank" rel="noopener">dna101 ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#genomic-dna" target="_blank" rel="noopener">genomic dna ↗</a></div>
+        <p class="cls-foot">Safety: Kitchen-safe (no organisms). Adapted from a SoundBio Lab class.</p>
+      </article>
+      <article class="cls" id="tools-benchling" data-track="F" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q1 2027</span><span class="price">$30 <small>($22 members)</small></span></div>
+        <h3>Tools of the Trade: Benchling</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; Beginner &middot; Computer lab (bring a laptop) &middot; up to 15 people</p>
+        <ul class="goals"><li>Set up a free Benchling notebook</li><li>Annotate a plasmid map</li><li>Record an experiment so someone else can repeat it</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#eln-lims" target="_blank" rel="noopener">eln lims ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#plasmids101" target="_blank" rel="noopener">plasmids101 ↗</a></div>
+        <p class="cls-foot">Safety: None (computer). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="tools-growing-bacteria" data-track="F" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q1 2027</span><span class="price">$40 <small>($30 members)</small></span></div>
+        <h3>Tools of the Trade: Growing Bacteria</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; Beginner &middot; Wet lab &middot; up to 10 people</p>
+        <ul class="goals"><li>Pour agar plates</li><li>Streak for single colonies</li><li>Read growth and spot contamination</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#media-plates" target="_blank" rel="noopener">media plates ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#sterile-technique" target="_blank" rel="noopener">sterile technique ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#culturing-conditions" target="_blank" rel="noopener">culturing conditions ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="tools-microscopy" data-track="F" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q1 2027</span><span class="price">$40 <small>($30 members)</small></span></div>
+        <h3>Tools of the Trade: Microscopy</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; Beginner &middot; Wet lab &middot; up to 8 people</p>
+        <ul class="goals"><li>Set up and focus a compound microscope</li><li>Prepare a wet mount</li><li>Capture an image through the eyepiece</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#microscopy" target="_blank" rel="noopener">microscopy ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="tools-disinfectants" data-track="F" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">$35 <small>($26 members)</small></span></div>
+        <h3>Tools of the Trade: DIY Disinfectants</h3>
+        <p class="cls-meta">1 &times; 1.5 h &middot; Beginner &middot; Wet lab &middot; up to 12 people</p>
+        <ul class="goals"><li>Explain how alcohol, bleach and soap act on microbes</li><li>Make the WHO hand-rub formula</li><li>Read a disinfectant label for contact time</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#sterile-workspace" target="_blank" rel="noopener">sterile workspace ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#buffer-mixing" target="_blank" rel="noopener">buffer mixing ↗</a></div>
+        <p class="cls-foot">Safety: Chemical (no organisms). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="tools-quantifying-dna" data-track="F" data-level="Intermediate">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">$45 <small>($34 members)</small></span></div>
+        <h3>Tools of the Trade: Quantifying DNA</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; Intermediate &middot; Wet lab &middot; up to 8 people</p>
+        <ul class="goals"><li>Compare absorbance and fluorescence methods</li><li>Make a standard curve</li><li>Decide if a sample is clean enough to use</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#spectrophotometer" target="_blank" rel="noopener">spectrophotometer ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="tools-soil-testing" data-track="F" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">$40 <small>($30 members)</small></span></div>
+        <h3>Tools of the Trade: Soil Testing and Analysis</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; Beginner &middot; Wet lab &middot; up to 10 people</p>
+        <ul class="goals"><li>Sample and prepare soil</li><li>Measure pH, N, P and K</li><li>Turn results into a garden action</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#buffer-mixing" target="_blank" rel="noopener">buffer mixing ↗</a></div>
+        <p class="cls-foot">Safety: Chemical (kit reagents). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="tools-gel" data-track="F" data-level="Beginner">
+        <div class="cls-top"><span class="st st-later">Coming later</span><span class="price">$45 <small>($34 members)</small></span></div>
+        <h3>Tools of the Trade: Gel Electrophoresis</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; Beginner &middot; Wet lab &middot; up to 8 people</p>
+        <ul class="goals"><li>Cast and load an agarose gel</li><li>Run and image a gel with a safe stain</li><li>Size DNA bands against a ladder</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#gel-electrophoresis" target="_blank" rel="noopener">gel electrophoresis ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#gel-imaging" target="_blank" rel="noopener">gel imaging ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1. Adapted from a Genspace class.</p>
+      </article>
+    </div>
+  </section>
+  <section class="wrap track" id="track-M" data-track="M">
+    <div class="track-head"><div class="kicker">15 classes</div><h2>Molecular Biology &amp; Genetic Engineering</h2><p>Move, cut, copy and edit DNA, then make cells build proteins.</p></div>
+    <div class="cls-grid">
+      <article class="cls" id="transformation" data-track="M" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q1 2027</span><span class="price">$55 <small>($41 members)</small></span></div>
+        <h3>Genetic Engineering 101: Transforming Cells</h3>
+        <p class="cls-meta">1 &times; 2.5 h &middot; Beginner &middot; Wet lab &middot; up to 10 people</p>
+        <ul class="goals"><li>Explain what a plasmid and a selection marker do</li><li>Transform E. coli with a GFP plasmid</li><li>Read transformation results and controls</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#plasmid-insertion" target="_blank" rel="noopener">plasmid insertion ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#host-selection" target="_blank" rel="noopener">host selection ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#plasmids101" target="_blank" rel="noopener">plasmids101 ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1 (K-12 E. coli). Adapted from a SoundBio Lab + Genspace class.</p>
+      </article>
+      <article class="cls" id="molbio-101" data-track="M" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q1 2027</span><span class="price">$160 <small>($120 members)</small></span></div>
+        <h3>Molecular Biology 101 (8 sessions)</h3>
+        <p class="cls-meta">8 &times; 1.5 h &middot; Beginner &middot; Talk + discussion &middot; up to 30 people</p>
+        <ul class="goals"><li>Explain genome structure and integrity</li><li>Trace gene expression from DNA to protein</li><li>Read a hot-topics paper with confidence</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#dna101" target="_blank" rel="noopener">dna101 ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#proteins101" target="_blank" rel="noopener">proteins101 ↗</a></div>
+        <p class="cls-foot">Safety: None (lecture). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="tools-molecular-cloning" data-track="M" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q1 2027</span><span class="price">$30 <small>($22 members)</small></span></div>
+        <h3>Tools of the Trade: Molecular Cloning in SnapGene</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; Beginner &middot; Computer lab (bring a laptop) &middot; up to 15 people</p>
+        <ul class="goals"><li>Open and read a plasmid map</li><li>Simulate a restriction clone</li><li>Plan a construct you could order</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#plasmids101" target="_blank" rel="noopener">plasmids101 ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#restriction-digest" target="_blank" rel="noopener">restriction digest ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#gblock-design" target="_blank" rel="noopener">gblock design ↗</a></div>
+        <p class="cls-foot">Safety: None (computer). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="miniprep" data-track="M" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">$55 <small>($41 members)</small></span></div>
+        <h3>Minipreps: Extract DNA From Bacteria</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; Beginner &middot; Wet lab &middot; up to 8 people</p>
+        <ul class="goals"><li>Explain plasmid vs genomic DNA</li><li>Run a spin-column miniprep</li><li>Check yield on the fluorometer</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#miniprep" target="_blank" rel="noopener">miniprep ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#plasmids101" target="_blank" rel="noopener">plasmids101 ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1. Adapted from a SoundBio Lab class.</p>
+      </article>
+      <article class="cls" id="liquid-biopsy" data-track="M" data-level="Intermediate">
+        <div class="cls-top"><span class="st st-open">Q3 2027</span><span class="price">$45 <small>($34 members)</small></span></div>
+        <h3>Liquid Biopsy: Design a Cancer-Gene Assay</h3>
+        <p class="cls-meta">1 &times; 2.5 h &middot; Intermediate &middot; Computer lab (bring a laptop) &middot; up to 12 people</p>
+        <ul class="goals"><li>Explain what a liquid biopsy measures</li><li>Pick a hotspot mutation in COSMIC</li><li>Design primers that tell mutant from normal</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#primer-design" target="_blank" rel="noopener">primer design ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#bioinformatics" target="_blank" rel="noopener">bioinformatics ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#pcr" target="_blank" rel="noopener">pcr ↗</a></div>
+        <p class="cls-foot">Safety: None (computer + synthetic controls only). Adapted from a SoundBio Lab class.</p>
+      </article>
+      <article class="cls" id="redesign-plants-crispr" data-track="M" data-level="Intermediate">
+        <div class="cls-top"><span class="st st-open">Q3 2027</span><span class="price">$35 <small>($26 members)</small></span></div>
+        <h3>Redesigning Plants with CRISPR</h3>
+        <p class="cls-meta">1 &times; 2.5 h &middot; Intermediate &middot; Computer lab (bring a laptop) &middot; up to 15 people</p>
+        <ul class="goals"><li>Trace the history of plant breeding</li><li>Design a guide RNA for a maize gene</li><li>Weigh the ethics of editing crops</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#crispr" target="_blank" rel="noopener">crispr ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#bioinformatics" target="_blank" rel="noopener">bioinformatics ↗</a></div>
+        <p class="cls-foot">Safety: None (computer). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="personal-genetics" data-track="M" data-level="Intermediate">
+        <div class="cls-top"><span class="st st-pilot">Pilot &middot; Q1 2027</span><span class="price">$95 <small>($71 members)</small></span></div>
+        <h3>Swabbing Cheek to Cheek: Personal Genetic Testing</h3>
+        <p class="cls-meta">2 &times; 2.5 h &middot; Intermediate &middot; Wet lab &middot; up to 10 people</p>
+        <ul class="goals"><li>Genotype your own DNA at one variant</li><li>Explain why one gene does not decide behaviour</li><li>Discuss privacy and consent in genetic testing</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#genomic-dna" target="_blank" rel="noopener">genomic dna ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#pcr" target="_blank" rel="noopener">pcr ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#restriction-digest" target="_blank" rel="noopener">restriction digest ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#biosafety-biosecurity" target="_blank" rel="noopener">biosafety biosecurity ↗</a></div>
+        <p class="cls-foot">Safety: Own human DNA: signed consent; no sample leaves the class. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="intro-synbio" data-track="M" data-level="Intermediate">
+        <div class="cls-top"><span class="st st-pilot">Pilot &middot; Q2 2027</span><span class="price">$325 <small>($244 members)</small></span></div>
+        <h3>Intro to Synthetic Biology (4 sessions)</h3>
+        <p class="cls-meta">4 &times; 3 h &middot; Intermediate &middot; Wet lab &middot; up to 8 people</p>
+        <ul class="goals"><li>Run a full clone: PCR, assembly, transform, screen</li><li>Send a sample for sequencing</li><li>Read sequencing data against the design</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#pcr" target="_blank" rel="noopener">pcr ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#ligation" target="_blank" rel="noopener">ligation ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#plasmid-insertion" target="_blank" rel="noopener">plasmid insertion ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#confirmation" target="_blank" rel="noopener">confirmation ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#sequencing" target="_blank" rel="noopener">sequencing ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1. Adapted from a SoundBio Lab class.</p>
+      </article>
+      <article class="cls" id="crispr-course" data-track="M" data-level="Intermediate">
+        <div class="cls-top"><span class="st st-pilot">Pilot &middot; Q3 2027</span><span class="price">$325 <small>($244 members)</small></span></div>
+        <h3>CRISPR Biotechnology (multi-week)</h3>
+        <p class="cls-meta">4 &times; 3 h &middot; Intermediate &middot; Wet lab &middot; up to 8 people</p>
+        <ul class="goals"><li>Explain how Cas9 cuts and how cells repair</li><li>Edit a bacterial gene and screen by colour</li><li>Confirm the edit by PCR or sequencing</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#crispr" target="_blank" rel="noopener">crispr ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#sequencing" target="_blank" rel="noopener">sequencing ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#confirmation" target="_blank" rel="noopener">confirmation ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1 (K-12 E. coli). Adapted from a SoundBio Lab + Genspace class.</p>
+      </article>
+      <article class="cls" id="synbio-yeast" data-track="M" data-level="Beginner">
+        <div class="cls-top"><span class="st st-pilot">Pilot &middot; Q3 2027</span><span class="price">$245 <small>($184 members)</small></span></div>
+        <h3>Synthetic Biology 101: Engineer Yeast (3 parts)</h3>
+        <p class="cls-meta">3 &times; 3 h &middot; Beginner &middot; Wet lab &middot; up to 8 people</p>
+        <ul class="goals"><li>Compare yeast and bacteria as hosts</li><li>Transform yeast with a pigment plasmid</li><li>Track colour as a readout</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#host-selection" target="_blank" rel="noopener">host selection ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#plasmid-insertion" target="_blank" rel="noopener">plasmid insertion ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#culturing-conditions" target="_blank" rel="noopener">culturing conditions ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1 (lab yeast). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="biomanufacturing" data-track="M" data-level="Intermediate">
+        <div class="cls-top"><span class="st st-pilot">Pilot &middot; Q4 2027</span><span class="price">$345 <small>($259 members)</small></span></div>
+        <h3>Biomanufacturing (multi-week)</h3>
+        <p class="cls-meta">4 &times; 3 h &middot; Intermediate &middot; Wet lab &middot; up to 8 people</p>
+        <ul class="goals"><li>Express a target protein in E. coli</li><li>Purify it two different ways</li><li>Judge purity and yield</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#protein-induction" target="_blank" rel="noopener">protein induction ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#cell-lysis" target="_blank" rel="noopener">cell lysis ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#affinity-purification" target="_blank" rel="noopener">affinity purification ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#sds-page" target="_blank" rel="noopener">sds page ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#biomanufacturing" target="_blank" rel="noopener">biomanufacturing ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1. Adapted from a SoundBio Lab class.</p>
+      </article>
+      <article class="cls" id="synbio-pigments" data-track="M" data-level="Intermediate">
+        <div class="cls-top"><span class="st st-pilot">Pilot &middot; Q4 2027</span><span class="price">$275 <small>($206 members)</small></span></div>
+        <h3>Synthetic Biology 2.0: Assemble Pigment Pathways (3 parts)</h3>
+        <p class="cls-meta">3 &times; 3 h &middot; Intermediate &middot; Wet lab &middot; up to 8 people</p>
+        <ul class="goals"><li>Design a multi-gene pathway</li><li>Assemble parts in one reaction</li><li>Compare pathway variants by colour</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#golden-gate" target="_blank" rel="noopener">golden gate ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#genetic-circuits" target="_blank" rel="noopener">genetic circuits ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#host-selection" target="_blank" rel="noopener">host selection ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1 (lab yeast). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="restriction-enzymes" data-track="M" data-level="Beginner">
+        <div class="cls-top"><span class="st st-later">Coming later</span><span class="price">$55 <small>($41 members)</small></span></div>
+        <h3>Molecular Scissors: Restriction Enzymes</h3>
+        <p class="cls-meta">1 &times; 2.5 h &middot; Beginner &middot; Wet lab &middot; up to 8 people</p>
+        <ul class="goals"><li>Explain how restriction enzymes recognise DNA</li><li>Set up a digest</li><li>Map fragments from a gel</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#restriction-digest" target="_blank" rel="noopener">restriction digest ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#gel-electrophoresis" target="_blank" rel="noopener">gel electrophoresis ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1 (no organisms). Adapted from a SoundBio Lab class.</p>
+      </article>
+      <article class="cls" id="intro-pcr" data-track="M" data-level="Beginner">
+        <div class="cls-top"><span class="st st-later">Coming later</span><span class="price">$60 <small>($45 members)</small></span></div>
+        <h3>One to a Billion: Intro to PCR</h3>
+        <p class="cls-meta">1 &times; 2.5 h &middot; Beginner &middot; Wet lab &middot; up to 8 people</p>
+        <ul class="goals"><li>Explain the three steps of a PCR cycle</li><li>Set up a PCR on the SimpliAmp</li><li>Confirm a product on a gel</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#pcr" target="_blank" rel="noopener">pcr ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#thermocycler" target="_blank" rel="noopener">thermocycler ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#gel-electrophoresis" target="_blank" rel="noopener">gel electrophoresis ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1 (no organisms). Adapted from a SoundBio Lab + Genspace class.</p>
+      </article>
+      <article class="cls" id="plant-genetics" data-track="M" data-level="Intermediate">
+        <div class="cls-top"><span class="st st-later">Coming later</span><span class="price">$150 <small>($112 members)</small></span></div>
+        <h3>Intro to Plant Genetics: Genotype to Phenotype</h3>
+        <p class="cls-meta">2 &times; 3 h &middot; Intermediate &middot; Wet lab &middot; up to 8 people</p>
+        <ul class="goals"><li>Extract DNA from mustard plants</li><li>Amplify and sequence a trait gene</li><li>Connect a sequence change to a visible trait</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#genomic-dna" target="_blank" rel="noopener">genomic dna ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#pcr" target="_blank" rel="noopener">pcr ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#sequencing" target="_blank" rel="noopener">sequencing ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#bioinformatics" target="_blank" rel="noopener">bioinformatics ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1 (plants). Adapted from a Genspace class.</p>
+      </article>
+    </div>
+  </section>
+  <section class="wrap track" id="track-X" data-track="X">
+    <div class="track-head"><div class="kicker">9 classes</div><h2>Microbiology &amp; Microbial Ecology</h2><p>Grow, stain and count microbes, and read whole communities by DNA.</p></div>
+    <div class="cls-grid">
+      <article class="cls" id="painting-bacteria" data-track="X" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q1 2027</span><span class="price">$55 <small>($41 members)</small></span></div>
+        <h3>Painting with Bacteria</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; Beginner &middot; Wet lab &middot; up to 12 people</p>
+        <ul class="goals"><li>Explain fluorescent proteins</li><li>Paint with pre-transformed glowing bacteria</li><li>Image the result under blue light</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#sterile-technique" target="_blank" rel="noopener">sterile technique ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#plasmid-insertion" target="_blank" rel="noopener">plasmid insertion ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1 (K-12 E. coli). Adapted from a SoundBio Lab + Genspace class.</p>
+      </article>
+      <article class="cls" id="mic-assay" data-track="X" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">$55 <small>($41 members)</small></span></div>
+        <h3>DIY Bio: Is It Really Antibacterial?</h3>
+        <p class="cls-meta">1 &times; 2.5 h &middot; Beginner &middot; Wet lab &middot; up to 10 people</p>
+        <ul class="goals"><li>Run a serial dilution</li><li>Find a minimum inhibitory concentration</li><li>Judge a product claim from data</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#micropipette" target="_blank" rel="noopener">micropipette ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#doe-statistics" target="_blank" rel="noopener">doe statistics ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#spectrophotometer" target="_blank" rel="noopener">spectrophotometer ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1. Adapted from a SoundBio Lab class.</p>
+      </article>
+      <article class="cls" id="microbiology-essentials" data-track="X" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">$195 <small>($146 members)</small></span></div>
+        <h3>Microbiology Essentials (multi-week)</h3>
+        <p class="cls-meta">3 &times; 2.5 h &middot; Beginner &middot; Wet lab &middot; up to 8 people</p>
+        <ul class="goals"><li>Isolate a microbe from the environment</li><li>Gram stain and read it</li><li>Use selective and indicator media</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#sterile-technique" target="_blank" rel="noopener">sterile technique ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#media-plates" target="_blank" rel="noopener">media plates ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#microscopy" target="_blank" rel="noopener">microscopy ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1. Adapted from a SoundBio Lab class.</p>
+      </article>
+      <article class="cls" id="bioluminescent-bacteria" data-track="X" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">$55 <small>($41 members)</small></span></div>
+        <h3>Painting with Bioluminescent Bacteria</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; Beginner &middot; Wet lab &middot; up to 12 people</p>
+        <ul class="goals"><li>Explain quorum sensing and the lux genes</li><li>Grow a living-light image</li><li>Plan a dark-room viewing</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#culturing-conditions" target="_blank" rel="noopener">culturing conditions ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#sterile-technique" target="_blank" rel="noopener">sterile technique ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="soil-dna-insights" data-track="X" data-level="Intermediate">
+        <div class="cls-top"><span class="st st-open">Q3 2027</span><span class="price">$45 <small>($34 members)</small></span></div>
+        <h3>Soil Microbiology II: DNA to Soil Insights</h3>
+        <p class="cls-meta">1 &times; 3 h &middot; Intermediate &middot; Computer lab (bring a laptop) &middot; up to 12 people</p>
+        <ul class="goals"><li>Read a taxonomy table</li><li>Compare healthy and stressed soil communities</li><li>Plan a pre/probiotic soil fix</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#ngs-analysis" target="_blank" rel="noopener">ngs analysis ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#bioinformatics" target="_blank" rel="noopener">bioinformatics ↗</a></div>
+        <p class="cls-foot">Safety: None (computer). Adapted from a SoundBio Lab class.</p>
+      </article>
+      <article class="cls" id="phytoremediation" data-track="X" data-level="Beginner">
+        <div class="cls-top"><span class="st st-pilot">Pilot &middot; Q3 2027</span><span class="price">$95 <small>($71 members)</small></span></div>
+        <h3>Plants vs Pollution: Phytoremediation</h3>
+        <p class="cls-meta">2 &times; 2.5 h &middot; Beginner &middot; Wet lab &middot; up to 10 people</p>
+        <ul class="goals"><li>Build a duckweed remediation chamber</li><li>Image plants over time</li><li>Measure clean-up with R</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#doe-statistics" target="_blank" rel="noopener">doe statistics ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#bioinformatics" target="_blank" rel="noopener">bioinformatics ↗</a></div>
+        <p class="cls-foot">Safety: Low-level metal salts: gloves, labelled waste. Adapted from a SoundBio Lab class.</p>
+      </article>
+      <article class="cls" id="soil-dirt-dna" data-track="X" data-level="Beginner">
+        <div class="cls-top"><span class="st st-pilot">Pilot &middot; Q3 2027</span><span class="price">$60 <small>($45 members)</small></span></div>
+        <h3>Soil Microbiology I: From Dirt to DNA</h3>
+        <p class="cls-meta">1 &times; 3 h &middot; Beginner &middot; Wet lab &middot; up to 8 people</p>
+        <ul class="goals"><li>Look at soil microbes under a microscope</li><li>Extract microbial DNA from soil</li><li>Amplify a marker gene</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#genomic-dna" target="_blank" rel="noopener">genomic dna ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#pcr" target="_blank" rel="noopener">pcr ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#microscopy" target="_blank" rel="noopener">microscopy ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1 (environmental samples, gloves). Adapted from a SoundBio Lab class.</p>
+      </article>
+      <article class="cls" id="mushroom-barcoding" data-track="X" data-level="Intermediate">
+        <div class="cls-top"><span class="st st-pilot">Pilot &middot; Q4 2027</span><span class="price">$150 <small>($112 members)</small></span></div>
+        <h3>Mushroom Identification: DNA Barcoding</h3>
+        <p class="cls-meta">2 &times; 3 h &middot; Intermediate &middot; Wet lab &middot; up to 8 people</p>
+        <ul class="goals"><li>Describe a mushroom by morphology</li><li>Barcode its ITS region</li><li>Build a tree and post the record online</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#genomic-dna" target="_blank" rel="noopener">genomic dna ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#pcr" target="_blank" rel="noopener">pcr ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#sequencing" target="_blank" rel="noopener">sequencing ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#bioinformatics" target="_blank" rel="noopener">bioinformatics ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1 (no spore growing). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="metabarcoding" data-track="X" data-level="Intermediate">
+        <div class="cls-top"><span class="st st-later">Coming later</span><span class="price">$375 <small>($281 members)</small></span></div>
+        <h3>Metabarcoding for Microbial Ecology (multi-week)</h3>
+        <p class="cls-meta">4 &times; 3 h &middot; Intermediate &middot; Wet lab &middot; up to 8 people</p>
+        <ul class="goals"><li>Sample microbes from all three domains</li><li>Build and run a barcoded nanopore library</li><li>Analyse community data</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#genomic-dna" target="_blank" rel="noopener">genomic dna ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#pcr" target="_blank" rel="noopener">pcr ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#sequencing" target="_blank" rel="noopener">sequencing ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#ngs-analysis" target="_blank" rel="noopener">ngs analysis ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1 (environmental samples). Adapted from a SoundBio Lab + Genspace class.</p>
+      </article>
+    </div>
+  </section>
+  <section class="wrap track" id="track-B" data-track="B">
+    <div class="track-head"><div class="kicker">13 classes</div><h2>Biomaterials &amp; Biodesign</h2><p>Grow materials and colour: bioplastics, cellulose, microbial dyes.</p></div>
+    <div class="cls-grid">
+      <article class="cls" id="bioplastics" data-track="B" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q1 2027</span><span class="price">$45 <small>($34 members)</small></span></div>
+        <h3>DIY Bioplastics</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; Beginner &middot; Studio / bench craft &middot; up to 12 people</p>
+        <ul class="goals"><li>Cook gelatin, agar and starch bioplastics</li><li>Change one variable and see the effect</li><li>Plan how to cure and store samples</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#biofabrication" target="_blank" rel="noopener">biofabrication ↗</a></div>
+        <p class="cls-foot">Safety: Kitchen-safe, hot plate. Adapted from a SoundBio Lab + Genspace class.</p>
+      </article>
+      <article class="cls" id="kombucha-paper" data-track="B" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q1 2027</span><span class="price">$45 <small>($34 members)</small></span></div>
+        <h3>Kombucha Papermaking</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; Beginner &middot; Studio / bench craft &middot; up to 12 people</p>
+        <ul class="goals"><li>Grow and harvest bacterial cellulose</li><li>Press it into paper</li><li>Treat it for strength and colour</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#biofabrication" target="_blank" rel="noopener">biofabrication ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#culturing-conditions" target="_blank" rel="noopener">culturing conditions ↗</a></div>
+        <p class="cls-foot">Safety: Food-grade culture. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="bioplastic-books" data-track="B" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">$55 <small>($41 members)</small></span></div>
+        <h3>Bookmaking with Bioplastics</h3>
+        <p class="cls-meta">1 &times; 2.5 h &middot; Beginner &middot; Studio / bench craft &middot; up to 12 people</p>
+        <ul class="goals"><li>Make thin bioplastic sheets</li><li>Collage, fuse and weave them</li><li>Bind a small book</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#biofabrication" target="_blank" rel="noopener">biofabrication ↗</a></div>
+        <p class="cls-foot">Safety: Kitchen-safe, hot plate. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="biomimicry" data-track="B" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">$30 <small>($22 members)</small></span></div>
+        <h3>Intro to Biomimicry: Learning from Nature&#x27;s Genius</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; Beginner &middot; Talk + discussion &middot; up to 25 people</p>
+        <ul class="goals"><li>Name the biomimicry design spiral steps</li><li>Find a strategy in AskNature</li><li>Sketch a nature-inspired fix</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#biofabrication" target="_blank" rel="noopener">biofabrication ↗</a></div>
+        <p class="cls-foot">Safety: None. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="food-scrap-dye" data-track="B" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">$45 <small>($34 members)</small></span></div>
+        <h3>Natural Dye Textiles with Food Scraps</h3>
+        <p class="cls-meta">1 &times; 2.5 h &middot; Beginner &middot; Studio / bench craft &middot; up to 12 people</p>
+        <ul class="goals"><li>Dye with onion skins, avocado and more</li><li>Try three dye methods</li><li>Make a swatch book</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#biofabrication" target="_blank" rel="noopener">biofabrication ↗</a></div>
+        <p class="cls-foot">Safety: Kitchen-safe. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="slime-mold-art" data-track="B" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">$50 <small>($38 members)</small></span></div>
+        <h3>Slime Mold Bio-Art</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; Beginner &middot; Studio / bench craft &middot; up to 12 people</p>
+        <ul class="goals"><li>Care for Physarum</li><li>Design a maze or path for it</li><li>Record its growth as time-lapse</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#culturing-conditions" target="_blank" rel="noopener">culturing conditions ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="3d-print-biofab" data-track="B" data-level="Intermediate">
+        <div class="cls-top"><span class="st st-open">Q3 2027</span><span class="price">$75 <small>($56 members)</small></span></div>
+        <h3>3D Printing for Biofabrication</h3>
+        <p class="cls-meta">1 &times; 3 h &middot; Intermediate &middot; Studio / bench craft &middot; up to 8 people</p>
+        <ul class="goals"><li>Design a growth mould in CAD</li><li>Print it on the lab&#x27;s printers</li><li>Grow mycelium in it</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#biofabrication" target="_blank" rel="noopener">biofabrication ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#lab-automation" target="_blank" rel="noopener">lab automation ↗</a></div>
+        <p class="cls-foot">Safety: Printer safety. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="cochineal-bacteria" data-track="B" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q3 2027</span><span class="price">$65 <small>($49 members)</small></span></div>
+        <h3>Colouring Textiles with Bugs: Cochineal and Bacteria</h3>
+        <p class="cls-meta">1 &times; 3 h &middot; Beginner &middot; Studio / bench craft &middot; up to 10 people</p>
+        <ul class="goals"><li>Dye with cochineal and mordants</li><li>Shift colour with pH</li><li>Compare with microbial dyes</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#biofabrication" target="_blank" rel="noopener">biofabrication ↗</a></div>
+        <p class="cls-foot">Safety: Mordant chemicals: gloves. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="scoby-lamps" data-track="B" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q4 2027</span><span class="price">$75 <small>($56 members)</small></span></div>
+        <h3>Bacterial Brilliance: SCOBY Lamps</h3>
+        <p class="cls-meta">1 &times; 3 h &middot; Beginner &middot; Studio / bench craft &middot; up to 10 people</p>
+        <ul class="goals"><li>Treat bacterial cellulose so it holds shape</li><li>Form it over a mould</li><li>Fit a cool-running LED</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#biofabrication" target="_blank" rel="noopener">biofabrication ↗</a></div>
+        <p class="cls-foot">Safety: Food-grade culture; LED only. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="bioart-course" data-track="B" data-level="Beginner">
+        <div class="cls-top"><span class="st st-pilot">Pilot &middot; Q2 2027</span><span class="price">$295 <small>($221 members)</small></span></div>
+        <h3>Biomaterials for Bio-Art (4 weeks)</h3>
+        <p class="cls-meta">4 &times; 3 h &middot; Beginner &middot; Studio / bench craft &middot; up to 10 people</p>
+        <ul class="goals"><li>Grow cellulose, mycelium and slime mold</li><li>Extract colour from plants and microbes</li><li>Finish one bio-art piece</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#biofabrication" target="_blank" rel="noopener">biofabrication ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1. Adapted from a SoundBio Lab + Genspace class.</p>
+      </article>
+      <article class="cls" id="bacterial-dye" data-track="B" data-level="Beginner">
+        <div class="cls-top"><span class="st st-pilot">Pilot &middot; Q3 2027</span><span class="price">$125 <small>($94 members)</small></span></div>
+        <h3>Live &amp; Dye: Microbial Colour for Textiles</h3>
+        <p class="cls-meta">2 &times; 2.5 h &middot; Beginner &middot; Studio / bench craft &middot; up to 10 people</p>
+        <ul class="goals"><li>Grow a pigment-making microbe on fabric</li><li>Control pattern by folding and placement</li><li>Wash and fix the dyed piece</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#biofabrication" target="_blank" rel="noopener">biofabrication ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#sterile-technique" target="_blank" rel="noopener">sterile technique ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1 (pigment-making soil bacteria). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="biofashion" data-track="B" data-level="Beginner">
+        <div class="cls-top"><span class="st st-pilot">Pilot &middot; Q4 2027</span><span class="price">$295 <small>($221 members)</small></span></div>
+        <h3>BioFashion Future Lab</h3>
+        <p class="cls-meta">4 &times; 3 h &middot; Beginner &middot; Studio / bench craft &middot; up to 10 people</p>
+        <ul class="goals"><li>Forecast a sustainable fashion trend</li><li>Grow a biomaterial for a garment detail</li><li>Present a finished piece</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#biofabrication" target="_blank" rel="noopener">biofabrication ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="biocement" data-track="B" data-level="Intermediate">
+        <div class="cls-top"><span class="st st-partner">Guest expert &middot; Q3 2027</span><span class="price">$30 <small>($22 members)</small></span></div>
+        <h3>Bacterial Biocement: Growing Living Materials</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; Intermediate &middot; Talk + discussion &middot; up to 20 people</p>
+        <ul class="goals"><li>Explain microbially induced calcite precipitation</li><li>Compare biocement with Portland cement on CO2</li><li>Look at grown samples</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#biofabrication" target="_blank" rel="noopener">biofabrication ↗</a></div>
+        <p class="cls-foot">Safety: Demo only (ammonia gas risk at bench scale). Adapted from a Genspace class.</p>
+      </article>
+    </div>
+  </section>
+  <section class="wrap track" id="track-P" data-track="P">
+    <div class="track-head"><div class="kicker">6 classes</div><h2>Plants &amp; Fungi</h2><p>Clone plants and grow fungi on purpose.</p></div>
+    <div class="cls-grid">
+      <article class="cls" id="mycelium-molds" data-track="P" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q1 2027</span><span class="price">$85 <small>($64 members)</small></span></div>
+        <h3>Fungi Forming: Custom Molds for Mycelium</h3>
+        <p class="cls-meta">2 &times; 2 h &middot; Beginner &middot; Studio / bench craft &middot; up to 12 people</p>
+        <ul class="goals"><li>Hydrate and pack mycelium substrate</li><li>Build a mould</li><li>Bake and finish a grown object</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#mycology" target="_blank" rel="noopener">mycology ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#biofabrication" target="_blank" rel="noopener">biofabrication ↗</a></div>
+        <p class="cls-foot">Safety: Pre-inoculated substrate. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="edible-mushrooms" data-track="P" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q1 2027</span><span class="price">$60 <small>($45 members)</small></span></div>
+        <h3>Intro to Growing Edible Mushrooms</h3>
+        <p class="cls-meta">1 &times; 2.5 h &middot; Beginner &middot; Wet lab &middot; up to 12 people</p>
+        <ul class="goals"><li>Spawn a grow bag</li><li>Clone a store-bought mushroom on agar</li><li>Keep a grow clean at home</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#mycology" target="_blank" rel="noopener">mycology ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#sterile-technique" target="_blank" rel="noopener">sterile technique ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1 (food fungi). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="plant-tissue-culture" data-track="P" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">$110 <small>($82 members)</small></span></div>
+        <h3>Intro to Plant Tissue Culture: Micropropagation</h3>
+        <p class="cls-meta">2 &times; 2.5 h &middot; Beginner &middot; Wet lab &middot; up to 10 people</p>
+        <ul class="goals"><li>Make plant culture media</li><li>Sterilise and plate explants</li><li>Move plantlets to soil</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#plant-tissue-culture" target="_blank" rel="noopener">plant tissue culture ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#sterile-technique" target="_blank" rel="noopener">sterile technique ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#media-plates" target="_blank" rel="noopener">media plates ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1 (plants). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="mushroom-paper" data-track="P" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">$50 <small>($38 members)</small></span></div>
+        <h3>Papermaking with Fungi</h3>
+        <p class="cls-meta">1 &times; 2.5 h &middot; Beginner &middot; Studio / bench craft &middot; up to 12 people</p>
+        <ul class="goals"><li>Pulp mushrooms</li><li>Form and press sheets</li><li>Compare species fibres</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#mycology" target="_blank" rel="noopener">mycology ↗</a></div>
+        <p class="cls-foot">Safety: Kitchen-safe. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="plant-propagation" data-track="P" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">$40 <small>($30 members)</small></span></div>
+        <h3>Plant Propagation 101: DIY Herb Garden</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; Beginner &middot; Studio / bench craft &middot; up to 15 people</p>
+        <ul class="goals"><li>Start seeds and cuttings</li><li>Use rooting hormone well</li><li>Take home a windowsill kit</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#plant-tissue-culture" target="_blank" rel="noopener">plant tissue culture ↗</a></div>
+        <p class="cls-foot">Safety: None. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="bioluminescent-fungi" data-track="P" data-level="Beginner">
+        <div class="cls-top"><span class="st st-partner">Guest expert &middot; Q4 2027</span><span class="price">$60 <small>($45 members)</small></span></div>
+        <h3>Designing with Bioluminescent Fungi</h3>
+        <p class="cls-meta">1 &times; 2.5 h &middot; Beginner &middot; Studio / bench craft &middot; up to 10 people</p>
+        <ul class="goals"><li>Care for a glowing fungus</li><li>Prototype a dark-adapted object</li><li>Present a speculative future</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#mycology" target="_blank" rel="noopener">mycology ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1. Adapted from a Genspace class.</p>
+      </article>
+    </div>
+  </section>
+  <section class="wrap track" id="track-C" data-track="C">
+    <div class="track-head"><div class="kicker">12 classes</div><h2>Computational Biology</h2><p>Read biology as data: genomes, structures and models.</p></div>
+    <div class="cls-grid">
+      <article class="cls" id="pymol-glow" data-track="C" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q1 2027</span><span class="price">$35 <small>($26 members)</small></span></div>
+        <h3>3D Molecular Modeling: What Makes Organisms Glow?</h3>
+        <p class="cls-meta">1 &times; 2.5 h &middot; Beginner &middot; Computer lab (bring a laptop) &middot; up to 15 people</p>
+        <ul class="goals"><li>Load GFP from the PDB</li><li>Render the chromophore</li><li>Explain how fluorescence works</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#molecular-visualization" target="_blank" rel="noopener">molecular visualization ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#proteins101" target="_blank" rel="noopener">proteins101 ↗</a></div>
+        <p class="cls-foot">Safety: None (computer). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="bioinformatics-beginners" data-track="C" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q1 2027</span><span class="price">$40 <small>($30 members)</small></span></div>
+        <h3>Bioinformatics for Beginners</h3>
+        <p class="cls-meta">1 &times; 3 h &middot; Beginner &middot; Computer lab (bring a laptop) &middot; up to 15 people</p>
+        <ul class="goals"><li>Find a gene in GenBank</li><li>Identify a species with BLAST</li><li>Build a simple tree</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#bioinformatics" target="_blank" rel="noopener">bioinformatics ↗</a></div>
+        <p class="cls-foot">Safety: None (computer). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="protein-folding" data-track="C" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">$40 <small>($30 members)</small></span></div>
+        <h3>Intro to Protein Folding</h3>
+        <p class="cls-meta">1 &times; 3 h &middot; Beginner &middot; Computer lab (bring a laptop) &middot; up to 15 people</p>
+        <ul class="goals"><li>Explain how sequence sets shape</li><li>Predict a structure with ColabFold</li><li>Judge a prediction&#x27;s confidence</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#protein-design" target="_blank" rel="noopener">protein design ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#proteins101" target="_blank" rel="noopener">proteins101 ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#molecular-visualization" target="_blank" rel="noopener">molecular visualization ↗</a></div>
+        <p class="cls-foot">Safety: None (computer). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="python-life-sci" data-track="C" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">$95 <small>($71 members)</small></span></div>
+        <h3>Intro to Python for Life Sciences</h3>
+        <p class="cls-meta">2 &times; 3 h &middot; Beginner &middot; Computer lab (bring a laptop) &middot; up to 15 people</p>
+        <ul class="goals"><li>Run Python in a notebook</li><li>Load and plot a public single-cell dataset</li><li>Cluster cells and name the clusters</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#bioinformatics" target="_blank" rel="noopener">bioinformatics ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#ngs-analysis" target="_blank" rel="noopener">ngs analysis ↗</a></div>
+        <p class="cls-foot">Safety: None (computer). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="viral-sequences" data-track="C" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">$40 <small>($30 members)</small></span></div>
+        <h3>Viral Sequence Analysis with SARS-CoV-2</h3>
+        <p class="cls-meta">1 &times; 3 h &middot; Beginner &middot; Computer lab (bring a laptop) &middot; up to 15 people</p>
+        <ul class="goals"><li>Align viral genomes</li><li>Find variant-defining mutations</li><li>Read a Nextstrain tree</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#bioinformatics" target="_blank" rel="noopener">bioinformatics ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#sequencing" target="_blank" rel="noopener">sequencing ↗</a></div>
+        <p class="cls-foot">Safety: None (public data). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="r-genome-data" data-track="C" data-level="Intermediate">
+        <div class="cls-top"><span class="st st-open">Q3 2027</span><span class="price">$95 <small>($71 members)</small></span></div>
+        <h3>Mining Human Genome Data with R (2 parts)</h3>
+        <p class="cls-meta">2 &times; 3 h &middot; Intermediate &middot; Computer lab (bring a laptop) &middot; up to 15 people</p>
+        <ul class="goals"><li>Pull TCGA RNA-seq data in R</li><li>Compare tumour expression</li><li>Propose a targeted therapy question</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#bioinformatics" target="_blank" rel="noopener">bioinformatics ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#ngs-analysis" target="_blank" rel="noopener">ngs analysis ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#rt-qpcr" target="_blank" rel="noopener">rt qpcr ↗</a></div>
+        <p class="cls-foot">Safety: None (public, de-identified data). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="neurodegen-gwas" data-track="C" data-level="Intermediate">
+        <div class="cls-top"><span class="st st-open">Q3 2027</span><span class="price">$45 <small>($34 members)</small></span></div>
+        <h3>Understanding Neurodegenerative Disease with Bioinformatics</h3>
+        <p class="cls-meta">1 &times; 3 h &middot; Intermediate &middot; Computer lab (bring a laptop) &middot; up to 15 people</p>
+        <ul class="goals"><li>Read a GWAS Manhattan plot</li><li>Explain a polygenic risk score and its limits</li><li>Plot results yourself</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#bioinformatics" target="_blank" rel="noopener">bioinformatics ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#doe-statistics" target="_blank" rel="noopener">doe statistics ↗</a></div>
+        <p class="cls-foot">Safety: None (public summary statistics). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="genetic-ancestry" data-track="C" data-level="Intermediate">
+        <div class="cls-top"><span class="st st-open">Q4 2027</span><span class="price">$45 <small>($34 members)</small></span></div>
+        <h3>Let&#x27;s Get in Those Genes: Computing Genetic Ancestry</h3>
+        <p class="cls-meta">1 &times; 3 h &middot; Intermediate &middot; Computer lab (bring a laptop) &middot; up to 15 people</p>
+        <ul class="goals"><li>Use the command line on genome data</li><li>Run a PCA on populations</li><li>Discuss what ancestry estimates can and cannot say</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#bioinformatics" target="_blank" rel="noopener">bioinformatics ↗</a></div>
+        <p class="cls-foot">Safety: None (public reference panels only). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="culture-simulation" data-track="C" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q4 2027</span><span class="price">$35 <small>($26 members)</small></span></div>
+        <h3>Simulating the Spread of Behaviours and Ideas</h3>
+        <p class="cls-meta">1 &times; 2.5 h &middot; Beginner &middot; Computer lab (bring a laptop) &middot; up to 15 people</p>
+        <ul class="goals"><li>Run an agent-based model</li><li>Change one rule and compare</li><li>Link the model to cultural evolution</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#doe-statistics" target="_blank" rel="noopener">doe statistics ↗</a></div>
+        <p class="cls-foot">Safety: None (computer). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="healthcare-software" data-track="C" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q4 2027</span><span class="price">$45 <small>($34 members)</small></span></div>
+        <h3>Software Development for Health Care</h3>
+        <p class="cls-meta">1 &times; 3 h &middot; Beginner &middot; Computer lab (bring a laptop) &middot; up to 15 people</p>
+        <ul class="goals"><li>Explain health data standards</li><li>Query synthetic patient records</li><li>Name privacy rules that shape health software</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#eln-lims" target="_blank" rel="noopener">eln lims ↗</a></div>
+        <p class="cls-foot">Safety: None (synthetic data). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="blender-molecules" data-track="C" data-level="Intermediate">
+        <div class="cls-top"><span class="st st-partner">Guest expert &middot; Q3 2027</span><span class="price">$55 <small>($41 members)</small></span></div>
+        <h3>Sticky Settings: Molecular Worldbuilding in Blender</h3>
+        <p class="cls-meta">1 &times; 3 h &middot; Intermediate &middot; Computer lab (bring a laptop) &middot; up to 12 people</p>
+        <ul class="goals"><li>Import a protein into Blender</li><li>Light and animate it</li><li>Build a speculative molecular scene</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#molecular-visualization" target="_blank" rel="noopener">molecular visualization ↗</a></div>
+        <p class="cls-foot">Safety: None (computer). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="scrnaseq" data-track="C" data-level="Advanced">
+        <div class="cls-top"><span class="st st-later">Coming later</span><span class="price">$450 <small>($338 members)</small></span></div>
+        <h3>Intro to Single-Cell RNA Sequencing</h3>
+        <p class="cls-meta">2 &times; 4 h &middot; Advanced &middot; Wet lab &middot; up to 8 people</p>
+        <ul class="goals"><li>Capture and barcode single cells</li><li>Send a library for sequencing</li><li>Analyse cell types</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#advanced-omics" target="_blank" rel="noopener">advanced omics ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#ngs-analysis" target="_blank" rel="noopener">ngs analysis ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#rna-purification" target="_blank" rel="noopener">rna purification ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1 (marine invertebrate cells). Adapted from a Genspace class.</p>
+      </article>
+    </div>
+  </section>
+  <section class="wrap track" id="track-N" data-track="N">
+    <div class="track-head"><div class="kicker">3 classes</div><h2>Neuroscience</h2><p>Listen to neurons and decode brain data.</p></div>
+    <div class="cls-grid">
+      <article class="cls" id="diy-neuro" data-track="N" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q1 2027</span><span class="price">$60 <small>($45 members)</small></span></div>
+        <h3>DIY Neuroscience: Mind Reading 101</h3>
+        <p class="cls-meta">1 &times; 2.5 h &middot; Beginner &middot; Wet lab &middot; up to 10 people</p>
+        <ul class="goals"><li>Record spikes from a neuron</li><li>Record your own muscle or brain signals</li><li>Explain how electrodes listen to cells</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#diy-neuroscience" target="_blank" rel="noopener">diy neuroscience ↗</a></div>
+        <p class="cls-foot">Safety: Invertebrate prep + EEG/EMG on self. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="neuro-101" data-track="N" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">$55 <small>($41 members)</small></span></div>
+        <h3>Neuro 101: From Neurons to Behaviour</h3>
+        <p class="cls-meta">1 &times; 2.5 h &middot; Beginner &middot; Wet lab &middot; up to 12 people</p>
+        <ul class="goals"><li>Name the main brain regions on a real specimen</li><li>Trace a circuit in an online atlas</li><li>Link structure to behaviour</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#diy-neuroscience" target="_blank" rel="noopener">diy neuroscience ↗</a></div>
+        <p class="cls-foot">Safety: Preserved specimen: gloves, goggles. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="neurohacking-201" data-track="N" data-level="Advanced">
+        <div class="cls-top"><span class="st st-open">Q3 2027</span><span class="price">$95 <small>($71 members)</small></span></div>
+        <h3>Neurohacking 201: Machine Learning on Brain Data</h3>
+        <p class="cls-meta">1 &times; 6 h &middot; Advanced &middot; Computer lab (bring a laptop) &middot; up to 15 people</p>
+        <ul class="goals"><li>Load fMRI data with Nilearn</li><li>Decode a visual task with MVPA</li><li>Spot data leakage</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#diy-neuroscience" target="_blank" rel="noopener">diy neuroscience ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#ml-for-biology" target="_blank" rel="noopener">ml for biology ↗</a></div>
+        <p class="cls-foot">Safety: None (public MRI data). Adapted from a Genspace class.</p>
+      </article>
+    </div>
+  </section>
+  <section class="wrap track" id="track-A" data-track="A">
+    <div class="track-head"><div class="kicker">4 classes</div><h2>Automation &amp; Hardware</h2><p>Build tools and let robots pipette.</p></div>
+    <div class="cls-grid">
+      <article class="cls" id="diy-microscope" data-track="A" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q1 2027</span><span class="price">$35 <small>($26 members)</small></span></div>
+        <h3>Make Your Own Microscope</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; Beginner &middot; Studio / bench craft &middot; up to 15 people</p>
+        <ul class="goals"><li>Build a microscope for under $1 in parts</li><li>Make a slide from pond water</li><li>Photograph microbes with a phone</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#microscopy" target="_blank" rel="noopener">microscopy ↗</a></div>
+        <p class="cls-foot">Safety: None. Adapted from a SoundBio Lab class.</p>
+      </article>
+      <article class="cls" id="opentrons-flex" data-track="A" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">$45 <small>($34 members)</small></span></div>
+        <h3>Opentrons Lab Automation Basics</h3>
+        <p class="cls-meta">1 &times; 2.5 h &middot; Beginner &middot; Computer lab (bring a laptop) &middot; up to 12 people</p>
+        <ul class="goals"><li>Name what automation helps and what it does not</li><li>Build a serial dilution in Protocol Designer</li><li>Simulate the run</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#lab-automation" target="_blank" rel="noopener">lab automation ↗</a></div>
+        <p class="cls-foot">Safety: None (simulated run). Adapted from a SoundBio Lab class.</p>
+      </article>
+      <article class="cls" id="opentrons-python" data-track="A" data-level="Intermediate">
+        <div class="cls-top"><span class="st st-open">Q3 2027</span><span class="price">$125 <small>($94 members)</small></span></div>
+        <h3>How to Run Automated Experiments with Opentrons</h3>
+        <p class="cls-meta">1 &times; 6 h &middot; Intermediate &middot; Wet lab &middot; up to 8 people</p>
+        <ul class="goals"><li>Calibrate and run the OT-2</li><li>Write a protocol in Python</li><li>Share it to the protocol library</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#lab-automation" target="_blank" rel="noopener">lab automation ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#micropipette" target="_blank" rel="noopener">micropipette ↗</a></div>
+        <p class="cls-foot">Safety: BSL-1 (dye + water runs). Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="arduino-plants" data-track="A" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q3 2027</span><span class="price">$75 <small>($56 members)</small></span></div>
+        <h3>Plants &amp; Processors: Remote Plant Monitoring with Arduino</h3>
+        <p class="cls-meta">1 &times; 3 h &middot; Beginner &middot; Computer lab (bring a laptop) &middot; up to 10 people</p>
+        <ul class="goals"><li>Wire a soil moisture sensor</li><li>Program an alert</li><li>Take home a working monitor</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#lab-automation" target="_blank" rel="noopener">lab automation ↗</a></div>
+        <p class="cls-foot">Safety: Low-voltage electronics. Adapted from a Genspace class.</p>
+      </article>
+    </div>
+  </section>
+  <section class="wrap track" id="track-H" data-track="H">
+    <div class="track-head"><div class="kicker">6 classes</div><h2>Health, Society &amp; Speculative Design</h2><p>The people side of biotech: health, history and future design.</p></div>
+    <div class="cls-grid">
+      <article class="cls" id="insect-pinning" data-track="H" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q3 2027</span><span class="price">$55 <small>($41 members)</small></span></div>
+        <h3>How to Pin an Insect</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; Beginner &middot; Studio / bench craft &middot; up to 12 people</p>
+        <ul class="goals"><li>Relax and pin a specimen</li><li>Label it to museum standard</li><li>Take home a pinning kit</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#microscopy" target="_blank" rel="noopener">microscopy ↗</a></div>
+        <p class="cls-foot">Safety: Dead specimens only. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="histology-art" data-track="H" data-level="Beginner">
+        <div class="cls-top"><span class="st st-open">Q3 2027</span><span class="price">$45 <small>($34 members)</small></span></div>
+        <h3>The Artistic World of Histology</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; Beginner &middot; Wet lab &middot; up to 10 people</p>
+        <ul class="goals"><li>Read tissue structure on prepared slides</li><li>Photograph through the scope</li><li>Turn images into an art print</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#microscopy" target="_blank" rel="noopener">microscopy ↗</a></div>
+        <p class="cls-foot">Safety: Prepared slides only. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="bad-science" data-track="H" data-level="All levels">
+        <div class="cls-top"><span class="st st-partner">Guest expert &middot; Q2 2027</span><span class="price">$15 <small>($11 members)</small></span></div>
+        <h3>Bad Science: The Legacy of Racism in Research</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; All levels &middot; Talk + discussion &middot; up to 30 people</p>
+        <ul class="goals"><li>Trace key cases and the Belmont Report</li><li>Link history to consent rules today</li><li>Discuss fair community science</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#biosafety-biosecurity" target="_blank" rel="noopener">biosafety biosecurity ↗</a></div>
+        <p class="cls-foot">Safety: None. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="vaccine-science" data-track="H" data-level="Beginner">
+        <div class="cls-top"><span class="st st-partner">Guest expert &middot; Q2 2027</span><span class="price">$25 <small>($19 members)</small></span></div>
+        <h3>Intro to Vaccine Science</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; Beginner &middot; Talk + discussion &middot; up to 40 people</p>
+        <ul class="goals"><li>Describe the vaccine development pipeline</li><li>Explain immune memory</li><li>Ask good questions of a guest scientist</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#proteins101" target="_blank" rel="noopener">proteins101 ↗</a></div>
+        <p class="cls-foot">Safety: None. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="microbial-memories" data-track="H" data-level="All levels">
+        <div class="cls-top"><span class="st st-partner">Guest expert &middot; Q3 2027</span><span class="price">$35 <small>($26 members)</small></span></div>
+        <h3>Microbial Memories: A Speculative Design Workshop</h3>
+        <p class="cls-meta">1 &times; 2.5 h &middot; All levels &middot; Studio / bench craft &middot; up to 20 people</p>
+        <ul class="goals"><li>Brainstorm microbes as archives</li><li>Prototype a future artefact</li><li>Present to the group</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#biofabrication" target="_blank" rel="noopener">biofabrication ↗</a></div>
+        <p class="cls-foot">Safety: None. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="ghost-heart" data-track="H" data-level="Intermediate">
+        <div class="cls-top"><span class="st st-partner">Guest expert &middot; Q4 2027</span><span class="price">$95 <small>($71 members)</small></span></div>
+        <h3>Make Your Own Ghost Heart (tissue engineering)</h3>
+        <p class="cls-meta">2 &times; 3 h &middot; Intermediate &middot; Talk + discussion &middot; up to 12 people</p>
+        <ul class="goals"><li>Explain decellularisation and scaffolds</li><li>Build a replica scaffold model</li><li>Discuss the road to grown organs</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#mammalian-cell-culture" target="_blank" rel="noopener">mammalian cell culture ↗</a><a class="node" href="https://biotech-skill-tree.netlify.app/#biofabrication" target="_blank" rel="noopener">biofabrication ↗</a></div>
+        <p class="cls-foot">Safety: Classroom model first; real tissue only with a partner. Adapted from a Genspace class.</p>
+      </article>
+    </div>
+  </section>
+  <section class="wrap track" id="track-E" data-track="E">
+    <div class="track-head"><div class="kicker">5 classes</div><h2>Community Programs</h2><p>Free and low-cost nights to meet the community.</p></div>
+    <div class="cls-grid">
+      <article class="cls" id="spotlight" data-track="E" data-level="All levels">
+        <div class="cls-top"><span class="st st-open">Q1 2027</span><span class="price">Free</span></div>
+        <h3>Biopunk Spotlight: Member Talks &amp; Demos (monthly)</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; All levels &middot; Community event &middot; up to 50 people</p>
+        <ul class="goals"><li>Show member projects</li><li>Turn class alumni into members</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#final-project" target="_blank" rel="noopener">final project ↗</a></div>
+        <p class="cls-foot">Safety: None. Adapted from a SoundBio Lab + Genspace class.</p>
+      </article>
+      <article class="cls" id="brain-in-film" data-track="E" data-level="All levels">
+        <div class="cls-top"><span class="st st-open">Q1 2027</span><span class="price">$10 <small>($8 members)</small></span></div>
+        <h3>Brain in Film (Brain Awareness Week)</h3>
+        <p class="cls-meta">1 &times; 2.5 h &middot; All levels &middot; Community event &middot; up to 40 people</p>
+        <ul class="goals"><li>Watch and discuss film clips</li><li>Separate neuro fact from fiction</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#diy-neuroscience" target="_blank" rel="noopener">diy neuroscience ↗</a></div>
+        <p class="cls-foot">Safety: None. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="nature-walk" data-track="E" data-level="All levels">
+        <div class="cls-top"><span class="st st-open">Q1 2027</span><span class="price">$15 <small>($11 members)</small></span></div>
+        <h3>Guided Nature Walk (SF parks + mushroom walk)</h3>
+        <p class="cls-meta">1 &times; 2 h &middot; All levels &middot; Field walk &middot; up to 20 people</p>
+        <ul class="goals"><li>Identify local plants, fungi and birds</li><li>Log observations on iNaturalist</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#mycology" target="_blank" rel="noopener">mycology ↗</a></div>
+        <p class="cls-foot">Safety: Outdoor; no foraging to eat. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="fungi-game-night" data-track="E" data-level="All levels">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">$10 <small>($8 members)</small></span></div>
+        <h3>Fungi Game Night (Shroomscape + mushroom crafts)</h3>
+        <p class="cls-meta">1 &times; 2.5 h &middot; All levels &middot; Community event &middot; up to 30 people</p>
+        <ul class="goals"><li>Play fungi-first games</li><li>Meet the mycology community</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#mycology" target="_blank" rel="noopener">mycology ↗</a></div>
+        <p class="cls-foot">Safety: None. Adapted from a Genspace class.</p>
+      </article>
+      <article class="cls" id="planet-microbes" data-track="E" data-level="All levels">
+        <div class="cls-top"><span class="st st-open">Q2 2027</span><span class="price">Free</span></div>
+        <h3>Planet Microbes: Environmental Microbiology Reading Group</h3>
+        <p class="cls-meta">1 &times; 1.5 h &middot; All levels &middot; Community event &middot; up to 20 people</p>
+        <ul class="goals"><li>Discuss one paper</li><li>Find collaborators for member projects</li></ul>
+        <div class="nodes"><span>Skill tree:</span><a class="node" href="https://biotech-skill-tree.netlify.app/#ngs-analysis" target="_blank" rel="noopener">ngs analysis ↗</a></div>
+        <p class="cls-foot">Safety: None. Adapted from a Genspace class.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" style="margin-top:56px">
+    <div class="cta-band">
+      <h2>Teach a class with us</h2>
+      <p class="lead" style="margin:12px auto 22px">Members who know a technique can teach it. You get a paid stipend, a dry run with staff and a ready instructor guide.</p>
+      <a class="btn btn-primary" href="https://luma.com/biopunk" target="_blank" rel="noopener">Get in touch on Luma ↗</a>
+    </div>
+    <p style="color:var(--muted2);font-size:0.82rem;margin-top:18px">Biopunk Lab is a BSL-1 community lab. Classes use only non-pathogenic organisms, prepared specimens or public data. Members save 25%. Every class holds one free seat for people who ask for a fee waiver. Prices are for 2027 and can change. Class formats are adapted from programs at SoundBio Lab (Seattle) and Genspace (New York).</p>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-bottom">
+        <span>© 2026 Cellsius &middot; <a href="index.html#top">Home</a> &middot; <a href="learn.html">Learn</a> &middot; <a href="about.html">About</a> &middot; <a href="index.html#safety">Safety</a></span>
+        <span>Classes take place at Biopunk Lab, 995 Market St, San Francisco.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var t='all', l='all';
+      function apply(){
+        document.querySelectorAll('.track').forEach(function(sec){
+          var shown=0;
+          sec.querySelectorAll('.cls').forEach(function(c){
+            var ok=(t==='all'||c.dataset.track===t)&&(l==='all'||c.dataset.level===l);
+            c.classList.toggle('hide',!ok); if(ok)shown++;
+          });
+          sec.classList.toggle('hide',shown===0);
+        });
+      }
+      document.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){
+        t=b.dataset.f; document.querySelectorAll('[data-f]').forEach(function(x){x.classList.toggle('on',x===b);}); apply();});});
+      document.querySelectorAll('[data-l]').forEach(function(b){b.addEventListener('click',function(){
+        l=b.dataset.l; document.querySelectorAll('[data-l]').forEach(function(x){x.classList.toggle('on',x===b);}); apply();});});
+    })();
+  </script>
+</body>
+</html>
