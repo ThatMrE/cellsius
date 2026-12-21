@@ -6,12 +6,17 @@
   <title>Cellsius &mdash; DIY Biology Kits, Gear &amp; a Biotech Skill Tree</title>
   <meta name="description" content="Cellsius is a curated shop and learning path for real molecular biology. Follow the biotech skill tree, then get the kits, equipment, and reagents that teach each skill. Open source biology for everyone.">
   <meta name="theme-color" content="#00e676">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧫</text></svg>">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://cellsius.org/">
 
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cellsius">
   <meta property="og:title" content="Cellsius — DIY Biology Kits, Gear & a Biotech Skill Tree">
   <meta property="og:description" content="A curated shop and learning path for real molecular biology. Follow the skill tree, then get the kits that teach each skill.">
   <meta property="og:url" content="https://cellsius.org/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Cellsius — DIY Biology Kits, Gear & a Biotech Skill Tree">
+  <meta name="twitter:description" content="A curated shop and learning path for real molecular biology. Follow the skill tree, then get the kits that teach each skill.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +28,7 @@
       --teal: #00cfa7; --amber: #ffc53d;
       --dark: #001410; --dark2: #00201a; --dark3: #012c23;
       --panel: rgba(0,230,118,0.035);
-      --text: #eafff4; --muted: rgba(234,255,244,0.58); --muted2: rgba(234,255,244,0.38);
+      --text: #eafff4; --muted: rgba(234,255,244,0.58); --muted2: rgba(234,255,244,0.55);
       --border: rgba(0,230,118,0.16); --border-hi: rgba(0,230,118,0.4);
       --radius: 16px; --maxw: 1180px;
     }
@@ -175,7 +180,8 @@
     .cta-band h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -0.02em; }
     .cta-band p { color: var(--muted); margin: 14px auto 26px; max-width: 52ch; }
     .subscribe { display: flex; gap: 10px; max-width: 460px; margin: 0 auto; }
-    .subscribe input { flex: 1; background: rgba(0,0,0,0.25); border: 1px solid var(--border-hi); border-radius: 999px; padding: 13px 20px; color: var(--text); font-family: inherit; font-size: 0.95rem; outline: none; }
+    .subscribe input { flex: 1; background: rgba(0,0,0,0.25); border: 1px solid rgba(0,230,118,0.55); border-radius: 999px; padding: 13px 20px; color: var(--text); font-family: inherit; font-size: 0.95rem; outline: none; }
+    .subscribe input::placeholder { color: rgba(234,255,244,0.55); opacity: 1; }
     .subscribe input:focus { border-color: var(--green); }
     .subscribe button { background: var(--green); color: #002014; border-radius: 999px; padding: 13px 24px; font-weight: 600; }
 

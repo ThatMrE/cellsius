@@ -6,6 +6,10 @@
 //
 // Prices live HERE on the server — never trust an amount sent by the
 // browser. Keep these in sync with the DIRECT array in index.html.
+//
+// success_url and cancel_url use an allowlist: the public site, www,
+// the deploy URLs Netlify injects, and localhost. A caller-supplied
+// Origin cannot send a buyer to some other host after payment.
 
 const PRODUCTS = {
   'd-bundle': {
@@ -33,6 +37,7 @@ const PRODUCTS = {
 };
 
 const SHIP_COUNTRIES = ['US', 'CA', 'GB', 'AU', 'DE', 'FR', 'NL', 'IE', 'NZ'];
+const FALLBACK_ORIGIN = 'https://cellsius.org';
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') {
@@ -45,20 +50,28 @@ exports.handler = async (event) => {
     return json(501, { error: 'Stripe is not configured on this site yet.' });
   }
 
-  let id;
-  try {
-    id = JSON.parse(event.body || '{}').id;
-  } catch (e) {
+  if (event.body && event.body.length > 2048) {
     return json(400, { error: 'Invalid request body' });
   }
 
-  const item = PRODUCTS[id];
-  if (!item) return json(404, { error: 'Unknown product: ' + id });
+  let payload;
+  try {
+    payload = JSON.parse(event.body || '{}');
+  } catch (e) {
+    return json(400, { error: 'Invalid request body' });
+  }
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    return json(400, { error: 'Invalid request body' });
+  }
 
+  const id = payload.id;
+  const item = typeof id === 'string' ? PRODUCTS[id] : undefined;
+  if (!item) return json(404, { error: 'Unknown product' });
+
+  // Load Stripe only after the key and the product check, so an
+  // unconfigured site still returns 501 without the dependency.
   const stripe = require('stripe')(key);
-  const origin =
-    event.headers.origin ||
-    (event.headers.host ? `https://${event.headers.host}` : 'https://cellsius.org');
+  const origin = checkoutOrigin(event);
 
   const line_item = {
     quantity: 1,
@@ -81,16 +94,76 @@ exports.handler = async (event) => {
         ? { shipping_address_collection: { allowed_countries: SHIP_COUNTRIES } }
         : {}),
     });
+    if (!session || !session.url) {
+      return json(500, { error: 'Could not start checkout.' });
+    }
     return json(200, { url: session.url });
   } catch (err) {
-    return json(500, { error: err.message || 'Stripe error' });
+    // Log the Stripe error type server-side. Do not return err.message:
+    // Stripe error text can describe key or account configuration.
+    console.error('Stripe checkout failed', err && err.type ? err.type : 'error');
+    return json(500, { error: 'Could not start checkout.' });
   }
 };
+
+function header(event, name) {
+  const headers = event.headers || {};
+  const want = name.toLowerCase();
+  for (const key of Object.keys(headers)) {
+    if (key.toLowerCase() === want && headers[key]) return String(headers[key]);
+  }
+  return '';
+}
+
+function allowedOrigins() {
+  const origins = new Set([FALLBACK_ORIGIN, 'https://www.cellsius.org']);
+  for (const value of [process.env.URL, process.env.DEPLOY_PRIME_URL, process.env.DEPLOY_URL]) {
+    if (!value) continue;
+    try {
+      const url = new URL(value);
+      if (url.protocol === 'https:' || url.protocol === 'http:') origins.add(url.origin);
+    } catch (e) {
+      /* ignore a malformed deploy URL */
+    }
+  }
+  return origins;
+}
+
+function checkoutOrigin(event) {
+  const allowed = allowedOrigins();
+  const originHeader = header(event, 'origin').split(',')[0].trim();
+  if (originHeader) {
+    try {
+      const url = new URL(originHeader);
+      if (isLocalDev(url)) return url.origin;
+      if (allowed.has(url.origin)) return url.origin;
+    } catch (e) {
+      /* fall through to the host header or the public site */
+    }
+  }
+  const host = header(event, 'host').split(',')[0].trim();
+  if (host && isLocalDevHost(host)) return `http://${host}`;
+  const hostOrigin = host ? `https://${host}` : '';
+  if (hostOrigin && allowed.has(hostOrigin)) return hostOrigin;
+  return FALLBACK_ORIGIN;
+}
+
+function isLocalDev(url) {
+  return (url.protocol === 'http:' || url.protocol === 'https:') && isLocalDevHost(url.host);
+}
+
+function isLocalDevHost(host) {
+  return /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host);
+}
 
 function json(statusCode, body) {
   return {
     statusCode,
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+    },
     body: JSON.stringify(body),
   };
 }
