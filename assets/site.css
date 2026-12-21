@@ -3,7 +3,7 @@
 :root{
   --green:#00e676; --green-glow:rgba(0,230,118,0.35); --teal:#00cfa7; --amber:#ffc53d; --red:#ff6b6b;
   --dark:#001410; --dark2:#00201a; --dark3:#012c23; --panel:rgba(0,230,118,0.035);
-  --text:#eafff4; --muted:rgba(234,255,244,0.58); --muted2:rgba(234,255,244,0.38);
+  --text:#eafff4; --muted:rgba(234,255,244,0.58); --muted2:rgba(234,255,244,0.55);
   --border:rgba(0,230,118,0.16); --border-hi:rgba(0,230,118,0.4); --radius:16px; --maxw:1080px;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
