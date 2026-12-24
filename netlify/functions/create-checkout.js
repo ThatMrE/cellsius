@@ -12,12 +12,49 @@
 // Origin cannot send a buyer to some other host after payment.
 
 const PRODUCTS = {
-  'd-bundle': {
-    name: 'Cellsius Starter Bundle',
-    description: 'Curated first-experiment box + beginner course access.',
-    amount: 5900, // cents (USD)
+  // ── Lab kits (physical, shipped from Biopunk Lab) ──
+  'd-foundations': {
+    name: 'Foundations Lab Kit',
+    description: 'Tier I — plates, loops, LB broth, gloves + sterile-technique & culturing protocols.',
+    amount: 7500, // cents (USD)
     mode: 'payment',
     shippable: true,
+  },
+  'd-glowlab': {
+    name: 'Glow Lab — Transformation + GFP Kit',
+    description: 'Tier II — competent E. coli, fluorescent plasmid, selective plates, inducer & blue-light viewer.',
+    amount: 11000,
+    mode: 'payment',
+    shippable: true,
+  },
+  'd-crispr': {
+    name: 'CRISPR Gene-Editing Kit',
+    description: 'Tier III — a real Cas9 edit to a bacterial gene, with antibiotic selection.',
+    amount: 12500,
+    mode: 'payment',
+    shippable: true,
+  },
+  'd-pcrgel': {
+    name: 'PCR & Gel Analysis Kit',
+    description: 'Tier III — gel rig + power supply, agarose, safe stain, ladder & loading dye.',
+    amount: 14000,
+    mode: 'payment',
+    shippable: true,
+  },
+  'd-complete': {
+    name: 'Complete Curriculum Lab',
+    description: 'All three tiers — Foundations, Glow Lab, CRISPR & PCR/gel kits plus the printed handbook.',
+    amount: 39900,
+    mode: 'payment',
+    shippable: true,
+  },
+  // ── Learn (digital / access, no shipping) ──
+  'd-course': {
+    name: 'Cellsius Online Course',
+    description: 'Lifetime access to the full video & written course across the whole skill tree.',
+    amount: 4900,
+    mode: 'payment',
+    shippable: false,
   },
   'd-handbook': {
     name: 'Cellsius Protocol Handbook (PDF)',

@@ -135,6 +135,11 @@
 
     /* DIRECT STORE */
     .store-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .store-group-head { display: flex; align-items: baseline; gap: 12px; margin: 34px 0 16px; }
+    .store-group-head:first-child { margin-top: 0; }
+    .store-group-head h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; }
+    .store-group-head span { font-family: 'Space Mono', monospace; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted2); }
+    .store-card .sc-tier { display: inline-block; font-family: 'Space Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; }
     .store-card { background: linear-gradient(160deg, rgba(0,230,118,0.08), rgba(0,207,167,0.03)); border: 1px solid var(--border-hi); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; }
     .store-card .sc-art { width: 84px; height: 84px; margin-bottom: 16px; }
     .store-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; margin-bottom: 8px; }
@@ -293,14 +298,14 @@
   <section class="wrap" id="store">
     <div class="section-head">
       <div class="kicker">From Cellsius &middot; Secure checkout</div>
-      <h2>Our own kits &amp; guides</h2>
-      <p>A few things we make ourselves &mdash; sold directly with secure card payment. The perfect on-ramp before you branch out into the tree.</p>
+      <h2>Cellsius kits &amp; courses</h2>
+      <p>Our own lab kits &mdash; one for each tier of the skill tree &mdash; assembled and shipped by Biopunk Lab, plus the course and handbook. Bought here directly with secure card payment. Start at Tier I and climb, or jump to the Complete Lab.</p>
     </div>
-    <div class="store-grid" id="storeGrid"></div>
+    <div class="store-groups" id="storeGrid"></div>
     <div class="stripe-note">
       <span>Payments secured by</span>
       <svg viewBox="0 0 60 25" aria-label="Stripe" xmlns="http://www.w3.org/2000/svg"><path fill="#00e676" d="M5 10.4c0-.8.66-1.1 1.74-1.1 1.56 0 3.53.47 5.08 1.3V5.83a13.5 13.5 0 0 0-5.08-.94C2.58 4.9 0 7.06 0 10.66c0 5.63 7.74 4.73 7.74 7.16 0 .95-.82 1.26-1.96 1.26-1.7 0-3.87-.7-5.6-1.64v4.85a14.2 14.2 0 0 0 5.6 1.17c4.26 0 7-2.1 7-5.74 0-6.08-7.78-5-7.78-7.28zM19.8 2.2l-4.62.98-.02 15.17c0 2.8 2.1 4.87 4.9 4.87 1.55 0 2.7-.28 3.32-.62v-3.85c-.6.24-3.6 1.12-3.6-1.7v-6.2h3.6V6.9h-3.6zM29.9 8.4l-.3-1.5h-4.1v16.1h4.74v-10.9c1.12-1.47 3-1.2 3.6-1v-4.4c-.62-.23-2.82-.65-3.94 1.6zM38.7 6.9h-4.76v16.1h4.76zM38.7 2.3l-4.76 1v3.87l4.76-1.02zM48.9 6.6c-1.86 0-3.05.87-3.72 1.48l-.25-1.18h-4.18v21.4l4.74-1 .02-5.2c.68.5 1.68 1.2 3.35 1.2 3.4 0 6.5-2.73 6.5-8.75-.02-5.5-3.16-7.95-6.2-8zm-1.14 12.3c-1.12 0-1.78-.4-2.24-.9l-.03-7.05c.5-.55 1.18-.93 2.27-.93 1.74 0 2.94 1.95 2.94 4.42 0 2.53-1.18 4.46-2.94 4.46zM60 15.1c0-4.72-2.28-8.45-6.65-8.45s-7.02 3.73-7.02 8.42c0 5.55 3.14 8.36 7.62 8.36 2.2 0 3.85-.5 5.1-1.2v-3.8c-1.25.62-2.68 1-4.5 1-1.78 0-3.36-.62-3.56-2.78h8.98c0-.24.03-1.2.03-1.65zm-9.07-1.75c0-2.07 1.27-2.93 2.42-2.93 1.12 0 2.32.86 2.32 2.93z"></path></svg>
-      <span>&middot; demo mode until you add keys</span>
+      <span>&middot; card, Apple&nbsp;Pay &amp; Google&nbsp;Pay</span>
     </div>
   </section>
 
@@ -349,7 +354,7 @@
       <details><summary>Do I need prior experience or equipment?</summary><p>No. The skill tree starts from the very basics and tells you exactly what to learn and buy next. Beginner kits include everything you need. The Equipment section covers affordable gear when you're ready for more.</p></details>
       <details><summary>Is genetic engineering at home legal?</summary><p>In most countries, working with non-pathogenic organisms for personal education is legal. Rules vary by region, so please follow your local laws. We never list regulated organisms or anything for use in humans or animals.</p></details>
       <details><summary>How does affiliate pricing work?</summary><p>Affiliate links cost you nothing extra &mdash; the price is the vendor's normal price, and we receive a small commission that helps keep our guides free. Prices shown here are indicative. The live price is always on the vendor's page.</p></details>
-      <details><summary>How does payment work for Our Kits?</summary><p>Stripe handles checkout, so your card details never touch our servers. This demo storefront runs in "demo mode" until you add Stripe keys &mdash; buttons fall back to an email order in the meantime.</p></details>
+      <details><summary>How does payment work for Our Kits?</summary><p>Checkout is handled by Stripe on the Biopunk Lab account, so your card details never touch our servers &mdash; card, Apple&nbsp;Pay, and Google&nbsp;Pay are all accepted. Lab kits ship to you; the course and handbook are delivered digitally. You'll get a Stripe receipt by email.</p></details>
     </div>
   </section>
 
@@ -391,10 +396,17 @@
       odinRef: '',
       // Where demo/fallback orders are emailed
       orderEmail: 'hello@biopunklab.com',
-      // Stripe Payment Links for "Our Kits" (Stripe Dashboard → Payment Links).
-      // Paste the buy.stripe.com URL for each. Leave '' to fall back to an email order.
+      // Optional no-code fallback: Stripe Payment Links for each kit
+      // (Biopunk Lab Stripe Dashboard → Payment Links). Paste the
+      // buy.stripe.com URL for each. These are only used if the Stripe
+      // Checkout function isn't configured; leave '' to fall back to email.
       stripeLinks: {
-        'd-bundle': '',
+        'd-foundations': '',
+        'd-glowlab': '',
+        'd-crispr': '',
+        'd-pcrgel': '',
+        'd-complete': '',
+        'd-course': '',
         'd-handbook': '',
         'd-supporter': '',
       }
@@ -424,6 +436,7 @@
       bundle: `<svg viewBox="0 0 120 90"><path d="M32 34l28-12 28 12v28L60 74 32 62z" fill="${G}" opacity=".14" stroke="${G}" stroke-width="3" stroke-linejoin="round"/><path d="M32 34l28 12 28-12M60 46v28" stroke="${T}" stroke-width="2"/><path d="M60 14l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="${A}"/></svg>`,
       handbook: `<svg viewBox="0 0 120 90"><rect x="38" y="18" width="44" height="56" rx="4" fill="${G}" opacity=".14" stroke="${G}" stroke-width="3"/><line x1="50" y1="18" x2="50" y2="74" stroke="${T}" stroke-width="2"/><path d="M60 34c6-6 12 0 12 4M60 34c-4-4-9-1-9 3" fill="none" stroke="${A}" stroke-width="2.5"/><circle cx="60" cy="34" r="2" fill="${A}"/><line x1="58" y1="48" x2="76" y2="48" stroke="${W}" stroke-width="2" opacity=".5"/><line x1="58" y1="56" x2="76" y2="56" stroke="${W}" stroke-width="2" opacity=".5"/></svg>`,
       supporter: `<svg viewBox="0 0 120 90"><path d="M60 74S34 58 34 40a14 14 0 0 1 26-7 14 14 0 0 1 26 7c0 18-26 34-26 34z" fill="${G}" opacity=".18" stroke="${G}" stroke-width="3" stroke-linejoin="round"/><path d="M48 44c8-6 16 6 24 0" fill="none" stroke="${A}" stroke-width="2.5"/><circle cx="50" cy="42" r="2" fill="${T}"/><circle cx="70" cy="42" r="2" fill="${T}"/></svg>`,
+      course: `<svg viewBox="0 0 120 90"><path d="M60 24 30 36l30 12 30-12z" fill="${G}" opacity=".18" stroke="${G}" stroke-width="3" stroke-linejoin="round"/><path d="M44 50v12c0 4 7 8 16 8s16-4 16-8V50" fill="none" stroke="${T}" stroke-width="2.5"/><line x1="90" y1="36" x2="90" y2="56" stroke="${A}" stroke-width="2.5" stroke-linecap="round"/><circle cx="90" cy="58" r="3" fill="${A}"/></svg>`,
     };
 
     /* ═══ CATALOG (affiliate) ═══ */
@@ -453,11 +466,22 @@
       { id:'s-gloves', cat:'supplies', art:'gloves', tag:'Refill', name:'Nitrile Gloves (100)', vendor:'Amazon', amazon:'nitrile gloves powder free 100 count', price:11, desc:'Powder-free nitrile gloves to keep you and your experiments clean.', badges:['Powder-free','100 ct'] },
     ];
 
-    /* ═══ DIRECT PRODUCTS (Stripe) ═══ */
+    /* ═══ DIRECT PRODUCTS (Stripe) — Cellsius kits, shipped from Biopunk Lab ═══
+       Edit names/prices/contents freely. Each id must also exist in the server
+       PRODUCTS map (netlify/functions/create-checkout.js) and may have a
+       Payment Link in CONFIG.stripeLinks above. Prices are starting points —
+       set them to Biopunk Lab's real numbers before launch. */
     const DIRECT = [
-      { id:'d-bundle', art:'bundle', name:'Cellsius Starter Bundle', price:59, unit:'', desc:'Our curated first-experiment box: agar plates, loops, gloves, a quick-start protocol card, and access to the beginner course. Everything to run your first culture.' },
-      { id:'d-handbook', art:'handbook', name:'Cellsius Protocol Handbook', price:19, unit:' PDF', desc:'A 90-page illustrated field guide to every skill in the tree — sterile technique, transformation, CRISPR, gels, and more. Instant digital download.' },
-      { id:'d-supporter', art:'supporter', name:'Supporter Membership', price:8, unit:'/mo', desc:'Keep our protocols free and open. Supporters get early access to new skill-tree branches, member discounts, and a warm fuzzy feeling.' },
+      // ── Lab kits (physical, shipped) — one per curriculum tier ──
+      { id:'d-foundations', group:'Lab kits', tier:'Tier I · Foundations', art:'plate', name:'Foundations Lab Kit', price:75, unit:'', desc:'Everything for your first week at the bench: pre-poured agar plates, inoculation loops, LB broth, gloves, and the sterile-technique + culturing protocols. Pour, streak, and grow your first colonies.' },
+      { id:'d-glowlab', group:'Lab kits', tier:'Tier II · Genetic Engineering', art:'glow', name:'Glow Lab — Transformation + GFP', price:110, unit:'', desc:'Your first genetic modification. Competent E. coli, a fluorescent plasmid, selective plates, inducer, and a blue-light viewer — transform cells and watch them glow on demand.' },
+      { id:'d-crispr', group:'Lab kits', tier:'Tier III · Gene Editing', art:'crispr', name:'CRISPR Gene-Editing Kit', price:125, unit:'', desc:'Make a real, precise edit to a bacterial gene with Cas9, then select the edited colonies on antibiotic. Genome editing you can see and verify.' },
+      { id:'d-pcrgel', group:'Lab kits', tier:'Tier III · Gene Editing', art:'gel', name:'PCR & Gel Analysis Kit', price:140, unit:'', desc:'Copy and read DNA: a gel rig with power supply, agarose, a safe stain, ladder, and loading dye. Pair it with a thermocycler to amplify and confirm your fragments.' },
+      { id:'d-complete', group:'Lab kits', tier:'All three tiers · Best value', art:'box', name:'Complete Curriculum Lab', price:399, unit:'', desc:'The whole Cellsius path in one box — the Foundations, Glow Lab, CRISPR, and PCR/gel kits plus the printed Protocol Handbook. Our best value for a serious home or classroom bench.' },
+      // ── Learn (digital / access, no shipping) ──
+      { id:'d-course', group:'Learn & access', art:'course', name:'Cellsius Online Course', price:49, unit:'', desc:'Lifetime access to the full video and written course that walks the entire skill tree, from sterile technique to CRISPR. Learn at your own pace alongside any kit.' },
+      { id:'d-handbook', group:'Learn & access', art:'handbook', name:'Protocol Handbook', price:19, unit:' · PDF', desc:'A 90-page illustrated field guide to every skill in the tree — sterile technique, transformation, CRISPR, gels, and more. Instant digital download.' },
+      { id:'d-supporter', group:'Learn & access', art:'supporter', name:'Supporter Membership', price:8, unit:'/mo', desc:'Keep our protocols free and open. Supporters get early access to new skill-tree branches, member discounts, and a warm fuzzy feeling.' },
     ];
 
     /* ═══ SKILL TREE ═══ */
@@ -520,16 +544,26 @@
 
     /* ═══ RENDER: DIRECT STORE ═══ */
     function renderStore() {
-      document.getElementById('storeGrid').innerHTML = DIRECT.map(p => `
+      const groups = [];
+      DIRECT.forEach(p => {
+        let g = groups.find(x => x.name === (p.group || 'Our kits'));
+        if (!g) { g = { name: p.group || 'Our kits', items: [] }; groups.push(g); }
+        g.items.push(p);
+      });
+      const card = p => `
         <article class="store-card">
           <div class="sc-art">${artHTML(p)}</div>
+          ${p.tier ? `<span class="sc-tier">${p.tier}</span>` : ''}
           <h3>${p.name}</h3>
           <p>${p.desc}</p>
           <div class="sc-foot">
             <div class="sc-price">${fmt(p.price)}<small>${p.unit||''}</small></div>
             <button class="pay" onclick="pay('${p.id}', this)">Buy now →</button>
           </div>
-        </article>`).join('');
+        </article>`;
+      document.getElementById('storeGrid').innerHTML = groups.map(g => `
+        <div class="store-group-head"><h3>${g.name}</h3><span>${g.items.length} ${g.items.length===1?'item':'items'}</span></div>
+        <div class="store-grid">${g.items.map(card).join('')}</div>`).join('');
     }
     async function pay(id, btn) {
       const p = byId(id);

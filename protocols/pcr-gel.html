@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCR &amp; Gel Analysis &mdash; Cellsius Open Protocols</title>
+  <meta name="description" content="Copy a specific stretch of DNA millions of times with PCR, then read the result on an agarose gel. The core analytical skill of molecular biology, in one intermediate protocol.">
+  <meta name="theme-color" content="#00e676">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://cellsius.org/protocols/pcr-gel.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cellsius">
+  <meta property="og:title" content="PCR & Gel Analysis — Cellsius Open Protocols">
+  <meta property="og:description" content="Copy a specific stretch of DNA millions of times with PCR, then read the result on an agarose gel. The core analytical skill of molecular biology.">
+  <meta property="og:url" content="https://cellsius.org/protocols/pcr-gel.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PCR & Gel Analysis — Cellsius Open Protocols">
+  <meta name="twitter:description" content="Copy a specific stretch of DNA millions of times with PCR, then read the result on an agarose gel.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html#top" class="logo"><span class="mark">🧫</span> Cell<b>sius</b></a>
+      <div class="nav-links">
+        <a href="https://biotech-skill-tree.netlify.app/" target="_blank" rel="noopener">Skill Tree ↗</a>
+        <a href="../classes.html">Classes</a>
+        <a href="../index.html#shop">Shop</a>
+        <a href="../learn.html">Learn</a>
+        <a href="../about.html" class="cta">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page">
+    <div class="wrap">
+      <div class="crumbs"><a href="../learn.html">Learn</a><span>/</span><a href="../learn.html#protocols">Tier III · Gene Editing &amp; Beyond</a><span>/</span> PCR &amp; gel analysis</div>
+      <h1>PCR &amp; gel analysis</h1>
+      <p class="lead">Almost every molecular biology result ends with the same question: <em>is the DNA what I think it is?</em> PCR lets you copy one chosen fragment billions of times — gel electrophoresis lets you see it, measure its length, and confirm it. Together they are how you <strong>read</strong> your work &mdash; whether a gene is present, whether a clone is correct, whether an edit took.</p>
+      <div class="meta-row">
+        <span class="chip diff-intermediate">Difficulty <b>Intermediate</b></span>
+        <span class="chip">Hands-on <b>~3 hrs</b></span>
+        <span class="chip">Tier <b>III · Gene Editing &amp; Beyond</b></span>
+        <span class="chip">Prereq <b>Working with plasmids</b></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="protocol prose">
+
+      <div class="block">
+        <p><strong>PCR</strong> (polymerase chain reaction) is a controlled copy machine for DNA. Two short <strong>primers</strong> flank the region you care about — a heat-stable polymerase (Taq) extends from them — and a thermocycler repeats a three-temperature cycle ~30 times. Each cycle doubles your target, so a handful of template molecules becomes a visible amount of one exact fragment.</p>
+        <p><strong>Gel electrophoresis</strong> then sorts those fragments by size. DNA is negatively charged, so in an electric field it migrates through a mesh of agarose toward the positive electrode &mdash; small fragments slip through fast, large ones lag. Run a <strong>ladder</strong> of known sizes alongside and you can read the length of your band straight off the gel.</p>
+      </div>
+
+      <div class="callout safe block">
+        <span class="ic">⚠︎</span>
+        <div><b>Pick a safe stain and respect the current.</b> Use <strong>SYBR Safe</strong> or <strong>GelRed</strong>, not ethidium bromide, for a community or home bench. View bands on a <strong>blue-light</strong> transilluminator, never a UV box without a face shield. The power supply drives real voltage into a salt buffer &mdash; connect leads before powering on, and switch off before opening the lid.</div>
+      </div>
+
+      <div class="block">
+        <h2>What you'll need</h2>
+        <ul class="mats">
+          <li><span class="b">•</span> Template DNA (plasmid miniprep, colony, or a provided control)</li>
+          <li><span class="b">•</span> A forward and reverse <strong>primer</strong> pair for your target</li>
+          <li><span class="b">•</span> PCR master mix (Taq polymerase, dNTPs, buffer) &mdash; or separate reagents</li>
+          <li><span class="b">•</span> A thermocycler (a low-cost mini PCR machine is fine)</li>
+          <li><span class="b">•</span> Thin-wall PCR tubes, a P20/P2 micropipette and filter tips</li>
+          <li><span class="b">•</span> Agarose, 1× TBE or TAE buffer, a casting tray + comb and gel box + power supply</li>
+          <li><span class="b">•</span> DNA <strong>ladder</strong>, 6× loading dye, SYBR Safe or GelRed stain</li>
+          <li><span class="b">•</span> Blue-light transilluminator with amber filter, microwave, balance</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2>The protocol</h2>
+        <ol class="steps">
+          <li><h4>Mix the reaction</h4><p>On ice, combine master mix, both primers, template, and water to your final volume (commonly 25&nbsp;µL). Keep a <strong>no-template control</strong> &mdash; everything but DNA &mdash; to catch contamination. Cap, flick to mix, spin down.</p></li>
+          <li><h4>Run the thermocycler</h4><p>Program an initial denaturation (~95&nbsp;°C, 2&ndash;3&nbsp;min), then ~30 cycles of <strong>denature</strong> (95&nbsp;°C, 30&nbsp;s) → <strong>anneal</strong> (primer-specific, ~50&ndash;60&nbsp;°C, 30&nbsp;s) → <strong>extend</strong> (72&nbsp;°C, ~1&nbsp;min per kb), then a final 72&nbsp;°C hold. Start it and let it cycle.</p></li>
+          <li><h4>Cast the gel</h4><p>Weigh agarose for ~1% (0.5&nbsp;g in 50&nbsp;mL buffer), microwave until fully clear, cool to touchable, add stain, pour into the taped tray with the comb in. Let it set to firm and translucent (~20&nbsp;min), then remove the comb.</p></li>
+          <li><h4>Load the samples</h4><p>Mix each PCR product with loading dye and pipette into separate wells. Load the <strong>ladder</strong> in the first lane. Note your lane order &mdash; a wells map now saves confusion later.</p></li>
+          <li><h4>Run it</h4><p>Submerge the gel in buffer, wells nearest the <strong>black (−)</strong> lead so DNA runs toward <strong>red (+)</strong>. Run ~100&nbsp;V for 30&ndash;45&nbsp;min until the dye front has travelled two-thirds down.</p></li>
+          <li><h4>Image and read</h4><p>Lay the gel on the blue-light box, view through the amber filter, and photograph. Compare each band's position to the ladder to read its size. A single band at the expected length in your sample &mdash; and <em>nothing</em> in the no-template lane &mdash; is a clean result.</p></li>
+        </ol>
+      </div>
+
+      <div class="callout tip block">
+        <span class="ic">✓</span>
+        <div><b>A band is a measurement, not just a picture.</b> Line your sample up against the ladder and read off the base-pair length. "A band at ~500&nbsp;bp where I expected 500&nbsp;bp" is evidence — "I see a band" is not. Expected size + clean controls = a result you can trust.</div>
+      </div>
+
+      <div class="block">
+        <h2>Troubleshooting</h2>
+        <table class="tbl">
+          <tr><th>You see…</th><th>Likely cause</th><th>Fix</th></tr>
+          <tr><td>No band in any sample lane</td><td><b>Reaction failed: primers, template, or cycling</b></td><td>Check annealing temp and primer design — confirm template present — verify the thermocycler ran the full program.</td></tr>
+          <tr><td>A band in the no-template control</td><td><b>Contamination</b></td><td>Use filter tips, a clean workspace, fresh aliquots — set up reactions away from PCR products.</td></tr>
+          <tr><td>Many bands / a smear</td><td><b>Non-specific priming or too much template</b></td><td>Raise the annealing temperature — reduce template and cycles — re-check primer specificity.</td></tr>
+          <tr><td>Band at the wrong size</td><td><b>Mispriming, or not the target you expected</b></td><td>Recompute expected amplicon length — confirm primer pair — consider sequencing to confirm identity.</td></tr>
+          <tr><td>Smiling or distorted lanes</td><td><b>Gel too hot / voltage too high</b></td><td>Lower the voltage, use fresh buffer, let the gel set fully before loading.</td></tr>
+        </table>
+      </div>
+
+      <div class="block">
+        <h2>What's actually happening</h2>
+        <p>Each PCR cycle has three acts. Heat to ~95&nbsp;°C and the double helix melts into single strands (<em>denaturation</em>). Cool to the annealing temperature and your primers &mdash; present in vast excess &mdash; find and base-pair with their matching sequences, bracketing the target (<em>annealing</em>). Warm to 72&nbsp;°C, Taq polymerase's optimum, and it extends each primer into a full copy (<em>extension</em>). Because both new strands become templates next round, the target grows exponentially while everything else stays flat — after ~30 cycles your fragment dominates. On the gel, the agarose acts as a molecular sieve: the electric field pulls negatively charged DNA through it, and because all DNA has roughly the same charge-to-length ratio, separation is almost purely by size. The stain slips between the base pairs and fluoresces under blue light, so each population of same-length molecules shows up as one sharp band at a predictable distance &mdash; a ruler for your DNA.</p>
+      </div>
+
+      <div class="kit-cta block">
+        <div class="kc-art">📊</div>
+        <div class="kc-body">
+          <h3>Do this experiment at home</h3>
+          <p>The Gel Electrophoresis Lab bundles a gel rig, power supply, agarose, a safe stain, ladder, and dye &mdash; pair it with a mini PCR machine and you can copy and read DNA on your own bench.</p>
+        </div>
+        <a class="btn btn-primary" href="../index.html#shop">Get the kit →</a>
+      </div>
+
+      <div class="pager">
+        <a href="crispr-bacteria.html" class="prev"><span class="lbl">← Previous</span><b>CRISPR a bacterial gene</b></a>
+        <a href="plant-engineering.html" class="next"><span class="lbl">Next →</span><b>Plant engineering</b></a>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-bottom">
+        <span>© 2026 Cellsius &middot; <a href="../index.html#top">Home</a> &middot; <a href="../learn.html">Learn</a> &middot; <a href="../index.html#safety">Safety</a></span>
+        <span>Educational protocol only. Not for clinical, human, or animal use.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
