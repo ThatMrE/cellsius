@@ -13,7 +13,8 @@ const CONFIG = {
   amazonTag: 'cellsius-20',   // ← your Amazon Associates tag
   odinRef:   '',              // ← optional ODIN referral/UTM, e.g. 'ref=cellsius'
   orderEmail:'hello@biopunklab.com',
-  stripeLinks: { 'd-bundle': '', 'd-handbook': '', 'd-supporter': '' },
+  stripeLinks: { 'd-foundations':'', 'd-glowlab':'', 'd-crispr':'', 'd-pcrgel':'',
+                 'd-complete':'', 'd-course':'', 'd-handbook':'', 'd-supporter':'' },
 };
 ```
 
@@ -38,31 +39,68 @@ The card then shows that file instead of the built-in SVG:
   permission). Recommended ~800×600, under ~150 KB each.
 - Leave `image` off to keep the SVG illustration.
 
-## 3. Stripe payments (for "Our Kits")
+## 3. Stripe payments — link the Biopunk Lab account
 
-`netlify/functions/create-checkout.js` handles card payments. It creates a
-Stripe Checkout Session. Product prices live **server-side** in that file,
-because the browser is not a source you can trust. Keep them in step with the
-`DIRECT` array.
+This is what turns "Our Kits" into a real store. `netlify/functions/create-checkout.js`
+creates a Stripe Checkout Session on **whatever Stripe account owns the secret key
+you set** — so to sell under Biopunk Lab, use a key from the **Biopunk Lab Stripe
+account**. Product prices live **server-side** in that file, because the browser is
+not a source you can trust; keep them in step with the `DIRECT` array in `index.html`.
 
-**To go live:**
+### The catalog (edit prices to the real numbers before launch)
 
-1. Create a Stripe account at dashboard.stripe.com.
-2. Copy your **Secret key** (starts `sk_live_…`, or `sk_test_…` to test).
-3. In Netlify: **Site settings → Environment variables → Add** a variable
-   named `STRIPE_SECRET_KEY` with that value. Redeploy.
-4. Done. "Buy now" now opens real Stripe Checkout. Card details never touch
-   this site.
+| id | Product | Price | Type |
+|----|---------|------:|------|
+| `d-foundations` | Foundations Lab Kit (Tier I) | $75 | ships |
+| `d-glowlab` | Glow Lab — Transformation + GFP (Tier II) | $110 | ships |
+| `d-crispr` | CRISPR Gene-Editing Kit (Tier III) | $125 | ships |
+| `d-pcrgel` | PCR & Gel Analysis Kit (Tier III) | $140 | ships |
+| `d-complete` | Complete Curriculum Lab (all tiers) | $399 | ships |
+| `d-course` | Cellsius Online Course | $49 | digital |
+| `d-handbook` | Protocol Handbook (PDF) | $19 | digital |
+| `d-supporter` | Supporter Membership | $8/mo | subscription |
+
+A price change must be made in **two** places with the same id: `DIRECT` (dollars,
+for display) and `PRODUCTS` in the function (cents, the charged amount). Shippable
+kits collect a shipping address at checkout; digital items and the membership don't.
+
+### To go live (recommended — one key, whole catalog)
+
+1. Log in to the **Biopunk Lab** account at dashboard.stripe.com.
+2. **Developers → API keys → Create restricted key.** Give it write access to
+   **Checkout Sessions** (and Prices/Products) only — never use the full secret key.
+   Copy it (starts `rk_live_…`, or a test key to trial first).
+3. In Netlify, on the Cellsius site: **Site settings → Environment variables → Add**
+   `STRIPE_SECRET_KEY` = that key. Redeploy.
+4. Done — "Buy now" opens real Stripe Checkout billed to Biopunk Lab. Card details
+   never touch this site. Add the key as a **test** key first and run one purchase
+   end-to-end before switching to live.
+
+> Set the key in Netlify's dashboard, not in the repo. Never commit `sk_…`/`rk_…`
+> keys — they are secrets and this repo is public.
+
+### No-code alternative (Payment Links)
+
+If you'd rather not deploy the function, in the Biopunk Lab dashboard create a
+**Payment Link** per product and paste each `buy.stripe.com/…` URL into the matching
+key in `CONFIG.stripeLinks` (`index.html`). The button uses a link whenever the
+function isn't configured.
 
 **Order of fallbacks** the "Buy now" button uses:
 
 1. Stripe Checkout via the function (once `STRIPE_SECRET_KEY` is set).
-2. A Stripe **Payment Link** you paste into `CONFIG.stripeLinks` (no backend needed).
-3. Demo mode: opens a pre-filled email order.
+2. A Stripe **Payment Link** from `CONFIG.stripeLinks` (no backend needed).
+3. Demo mode: opens a pre-filled email order to `orderEmail`.
 
 After a successful payment, Stripe returns the buyer to `/?paid=1` and the site
 shows a thank-you toast. To fulfill orders reliably, add a Stripe webhook on
 `checkout.session.completed`. See stripe.com/docs/payments/checkout/fulfill-orders.
+
+### What's in each kit
+
+The kit contents follow the stocking plan in `docs/stocking-plan.md` and the
+modules in `docs/curriculum.md`. Confirm each bill of materials and its margin
+against live vendor pricing before you publish final prices.
 
 ## 4. Deploy
 
