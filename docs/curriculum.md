@@ -16,10 +16,10 @@ HTGAA is the synbio sibling of "How To Make Almost Anything." It is a ~14-week g
 | Wk | Lecture topic | Hands-on lab |
 |----|--------------|--------------|
 | 1 | Principles & Practices (ethics, safety) | Pipetting & dilutions |
-| 2 | DNA Read, Write & Edit | DNA "gel art" — restriction digests + gel electrophoresis; Benchling + Twist DNA-synthesis intro |
+| 2 | DNA Read, Write & Edit | DNA "gel art" — restriction digests + gel electrophoresis — Benchling + Twist DNA-synthesis intro |
 | 3 | Lab automation | "Opentrons art" — write Python to drive a liquid-handling robot |
-| 4 | Protein Design I | Protein folding; ML tools (ESM2, ESMFold, ProteinMPNN) |
-| 5 | Protein Design II | Peptide binder design (PepMLM, AlphaFold3); phage therapy recitation |
+| 4 | Protein Design I | Protein folding — ML tools (ESM2, ESMFold, ProteinMPNN) |
+| 5 | Protein Design II | Peptide binder design (PepMLM, AlphaFold3) — phage therapy recitation |
 | 6 | Genetic Circuits I: Assembly | PCR + **Gibson Assembly** |
 | 7 | Genetic Circuits II: Neuromorphic circuits | Neuromorphic circuits / biomaterials |
 | 9 | Cell-Free Systems | Cell-free expression |
@@ -29,7 +29,7 @@ HTGAA is the synbio sibling of "How To Make Almost Anything." It is a ~14-week g
 | 13 | AI, SynBio & Scaling Health | Final project |
 | 14 | Bio Design & Bio Fabrication | Final project |
 
-**Key structural lessons for Cellsius:** (a) it opens with ethics/safety + pipetting *before* any molecular work; (b) it is organized into three macro-modules — **synbio bootcamp → biofabrication/imaging → genome engineering**; (c) it threads one running assignment (DNA design → order → build) across weeks; (d) students submit a final-project idea by Week 3 and build it across the whole term. HTGAA is too advanced/compute-heavy to copy wholesale for absolute beginners, but its *arc* (safety → read/write DNA → assemble circuits → design → independent build) is the right spine.
+**Key structural lessons for Cellsius:** (a) it opens with ethics/safety + pipetting *before* any molecular work — (b) it is organized into three macro-modules — **synbio bootcamp → biofabrication/imaging → genome engineering** — (c) it threads one running assignment (DNA design → order → build) across weeks — (d) students submit a final-project idea by Week 3 and build it across the whole term. HTGAA is too advanced/compute-heavy to copy wholesale for absolute beginners, but its *arc* (safety → read/write DNA → assemble circuits → design → independent build) is the right spine.
 
 ### 1.2 iGEM — the Design-Build-Test project model + a parts registry
 iGEM is a team competition where students **design, build, and test** biological systems from standardized, reusable parts (promoters, RBSs, terminators, reporters, backbones) drawn from the **Registry of Standard Biological Parts** (20,000+ parts). The "Get and Give" ethos: receive existing parts, characterize and contribute new ones. Teams pick a project under a yearly **track**, model in-silico to de-risk the wet-lab build, and deliver a wiki + poster + presentation + new registry parts. Medals reward **Human Practices** (ethics/engagement), **Measurement**, and documentation — not just the science.
@@ -37,14 +37,14 @@ iGEM is a team competition where students **design, build, and test** biological
 **Lessons for Cellsius:** the **DBT cycle + standardized parts + public documentation + ethics** is the ideal capstone format. A "Cellsius parts shelf" (a curated local mini-registry of vetted plasmids/parts students reuse) is a cheap, powerful idea borrowed directly from here.
 
 ### 1.3 BioBuilder — modular, problem-framed teaching labs
-BioBuilder (Natalie Kuldell, from her MIT course) packages research questions as self-contained, narrative-framed lab modules, widely used in high schools and intro college. Canonical labs: **Eau That Smell** (make *E. coli* smell like bananas; generate a growth curve), **What a Colorful World** (pigment bacteria), **iTune Device** (how parts tune a device's output), **Golden Bread** (engineer yeast toward β-carotene; transformation + PCR), **Picture This / Guiding Light** (quantitative fluorescence). It explicitly teaches **biosafety, bioethics, and the GMO-food debate** alongside the bench work.
+BioBuilder (Natalie Kuldell, from her MIT course) packages research questions as self-contained, narrative-framed lab modules, widely used in high schools and intro college. Canonical labs: **Eau That Smell** (make *E. coli* smell like bananas — generate a growth curve), **What a Colorful World** (pigment bacteria), **iTune Device** (how parts tune a device's output), **Golden Bread** (engineer yeast toward β-carotene — transformation + PCR), **Picture This / Guiding Light** (quantitative fluorescence). It explicitly teaches **biosafety, bioethics, and the GMO-food debate** alongside the bench work.
 
-**Lessons for Cellsius:** every module should be framed as a *story/problem* ("make bacteria smell like bananas"), not a technique list; pair a "build" lab with a "measure" lab; teach parts-based *tuning* early so students see biology as engineerable.
+**Lessons for Cellsius:** every module should be framed as a *story/problem* ("make bacteria smell like bananas"), not a technique list — pair a "build" lab with a "measure" lab — teach parts-based *tuning* early so students see biology as engineerable.
 
 ### 1.4 The ODIN — kit-based, at-home progression
 The ODIN sells a deliberately sequenced kit ladder: **Glowing bacteria (GFP into E. coli)** → **Bacterial CRISPR kit** (real Cas9 + gRNA edits *rpsL* so DH5α survive on streptomycin) → **Bioengineering 101 lab kit & course**, plus fluorescent-yeast kits. All use non-pathogenic strains and reusable hardware.
 
-**Lessons for Cellsius:** GFP-transformation is the proven, high-delight "first win"; a *real* CRISPR edit on a selectable marker (streptomycin survival) is a concrete, safe, verifiable CRISPR project; kit-reusable hardware keeps per-student cost down.
+**Lessons for Cellsius:** GFP-transformation is the proven, high-delight "first win" — a *real* CRISPR edit on a selectable marker (streptomycin survival) is a concrete, safe, verifiable CRISPR project — kit-reusable hardware keeps per-student cost down.
 
 ### 1.5 Genspace — community-lab intensives with explicit prerequisites
 Genspace (NYC community lab) structures its catalog as a **gateway course → intensives**: **Biohacker Boot Camp** (DNA purification, PCR, gel electrophoresis, bacterial transformation, plus building DIY lab equipment), then **Biotech Crash Course**, then intensives (CRISPR, Synthetic Biology, Microbiome). Advanced classes are gated behind the intro — a clean prerequisite model for a skill tree. DIY-equipment building is a beloved, on-brand ("biopunk") differentiator.
@@ -66,8 +66,8 @@ Each module = one concrete project with a shippable outcome. Existing Cellsius s
 | # | Module | Hands-on project / outcome | Core skills | Prereqs | Key materials |
 |---|--------|---------------------------|-------------|---------|---------------|
 | 1 | **Sterile Technique & the Living Lab** | Pour agar plates, streak an environmental swab for single colonies, keep a contamination-free culture a week | **Sterile technique**, aseptic handling, media prep, **culturing microbes**, safety & bioethics intro | none (gateway) | LB/agar, plates, loops, bead sterilizer, incubator |
-| 2 | **Seeing Cells: Microscopy** | Gram-stain and image bacteria from yogurt/pond water; produce an annotated micrograph | **Using a microscope**, wet mounts & staining, cell morphology, scale | 1 | compound scope, stains, slides |
-| 3 | **Growing & Counting Microbes** | Build an OD₆₀₀ growth curve and a CFU count via serial dilutions; model doubling time | Quantitative culturing, micropipetting & dilutions, spectrophotometry, data plotting | 1 | pipettes, cuvettes/photometer |
+| 2 | **Seeing Cells: Microscopy** | Gram-stain and image bacteria from yogurt/pond water — produce an annotated micrograph | **Using a microscope**, wet mounts & staining, cell morphology, scale | 1 | compound scope, stains, slides |
+| 3 | **Growing & Counting Microbes** | Build an OD₆₀₀ growth curve and a CFU count via serial dilutions — model doubling time | Quantitative culturing, micropipetting & dilutions, spectrophotometry, data plotting | 1 | pipettes, cuvettes/photometer |
 
 ### TIER 2 — MOLECULAR ENGINEERING *("Vector")* — core recombinant DNA
 *Goal: read DNA, move genes into cells, and design/build simple constructs.*
@@ -76,7 +76,7 @@ Each module = one concrete project with a shippable outcome. Existing Cellsius s
 |---|--------|---------------------------|-------------|---------|---------------|
 | 4 | **Extract & Run Your Own DNA on a Gel** | Extract DNA (strawberry → your own cheek cells), run it on an agarose gel | DNA extraction, **gel electrophoresis**, intro **PCR**, DNA handling | 1, 3 | extraction buffers, gel rig, stain, mini-PCR |
 | 5 | **Glow: Transformation & Fluorescent Proteins** | Transform *E. coli* with a **GFP plasmid**, plate on selection, confirm glow vs. a control | **Bacterial transformation**, **fluorescent proteins**, antibiotic selection, controls | 1, 3 | competent cells, GFP plasmid, antibiotic, blue light |
-| 6 | **Plasmids & Cloning: Build a Construct** | Design a plasmid in Benchling, swap a reporter by restriction/ligation **or Gibson Assembly**; verify by colony PCR | **Working with plasmids**, restriction digest, ligation & **Gibson/Golden-Gate**, in-silico design, parts thinking | 4, 5 | restriction enzymes, ligase/Gibson mix, Benchling |
+| 6 | **Plasmids & Cloning: Build a Construct** | Design a plasmid in Benchling, swap a reporter by restriction/ligation **or Gibson Assembly** — verify by colony PCR | **Working with plasmids**, restriction digest, ligation & **Gibson/Golden-Gate**, in-silico design, parts thinking | 4, 5 | restriction enzymes, ligase/Gibson mix, Benchling |
 | 7 | **PCR & DNA Barcoding: ID a Mystery Sample** | Design primers, barcode an unknown sample, sequence it, identify the species via BLAST | Primer design, **PCR** optimization, DNA barcoding, intro bioinformatics | 4 | primers, PCR reagents, Sanger seq (send-out) |
 
 ### TIER 3 — APPLIED SYNBIO & INDEPENDENT WORK *("Chassis")* — edit, apply, create
@@ -84,13 +84,13 @@ Each module = one concrete project with a shippable outcome. Existing Cellsius s
 
 | # | Module | Hands-on project / outcome | Core skills | Prereqs | Key materials |
 |---|--------|---------------------------|-------------|---------|---------------|
-| 8 | **CRISPR Gene Editing** | A real Cas9 edit in *E. coli* (ODIN-style *rpsL* → streptomycin survival); select and verify | **CRISPR**/Cas9, guide-RNA design, HDR template, selection, editing ethics | 5, 6 | Cas9 + gRNA, template oligo, strep plates |
-| 9 | **Build a Biosensor / Genetic Circuit** | Engineer a cell that reports an input (inducible promoter + reporter); characterize dose-response | Genetic circuits, promoter/RBS **part tuning**, inducible systems, quantitative characterization | 6 (8 helpful) | inducible-promoter parts, inducers, plate reader |
-| 10 | **Beyond E. coli: Yeast & Protein Expression** | Transform yeast to produce pigment/fluorescence or a protein ("Golden Bread"–style); optional ML protein-design taster | Yeast transformation, eukaryotic expression, intro protein design | 5, 6 | yeast strain, selectable plasmid, lithium-acetate kit |
+| 8 | **CRISPR Gene Editing** | A real Cas9 edit in *E. coli* (ODIN-style *rpsL* → streptomycin survival) — select and verify | **CRISPR**/Cas9, guide-RNA design, HDR template, selection, editing ethics | 5, 6 | Cas9 + gRNA, template oligo, strep plates |
+| 9 | **Build a Biosensor / Genetic Circuit** | Engineer a cell that reports an input (inducible promoter + reporter) — characterize dose-response | Genetic circuits, promoter/RBS **part tuning**, inducible systems, quantitative characterization | 6 (8 helpful) | inducible-promoter parts, inducers, plate reader |
+| 10 | **Beyond E. coli: Yeast & Protein Expression** | Transform yeast to produce pigment/fluorescence or a protein ("Golden Bread"–style) — optional ML protein-design taster | Yeast transformation, eukaryotic expression, intro protein design | 5, 6 | yeast strain, selectable plasmid, lithium-acetate kit |
 | 11 | **Plant Engineering** | *Agrobacterium*-mediated transformation of a model plant, with sterile tissue culture | **Plant engineering**, tissue culture, *Agrobacterium* transformation, reporter assays | 5, 6 | Agrobacterium, plant explants, hormones, reporter |
-| 12 | **Capstone: Design-Build-Test Independent Project** | iGEM-style project: proposal → design → build → test → document on a "Cellsius wiki" → showcase | Full DBT cycle, scoping, documentation, biosafety/Human-Practices, communication | Tier 2 + ≥1 of {8,9,10,11} | student-dependent; draws on "parts shelf" |
+| 12 | **Capstone: Design-Build-Test Independent Project** | iGEM-style project: proposal → design → build → test → document on a "Cellsius wiki" → showcase | Full DBT cycle, scoping, documentation, biosafety/Human-Practices, communication | Tier 2 + ≥1 of {8,9,10,11} | student-dependent — draws on "parts shelf" |
 
-*Optional / elective nodes (non-gating):* **DIY Lab Hardware** (build an incubator/centrifuge/gel box — Genspace-style, very on-brand); **Cell-Free Systems** (expression with no live cells, great for low-biosafety settings); **Bioinformatics Deep-Dive** (sequence analysis, plasmid annotation).
+*Optional / elective nodes (non-gating):* **DIY Lab Hardware** (build an incubator/centrifuge/gel box — Genspace-style, very on-brand) — **Cell-Free Systems** (expression with no live cells, great for low-biosafety settings) — **Bioinformatics Deep-Dive** (sequence analysis, plasmid annotation).
 
 ---
 
@@ -147,4 +147,4 @@ TIER 3 — APPLIED SYNBIO (Chassis)  │                     │
 - Genspace — genspace.org/classes, genspace.org/frequently-asked-questions
 - CSHL DNA Learning Center — dnalc.cshl.edu, dnalc.org, cshl.edu (DNA barcoding)
 
-*Note: module details are drawn from the public vendor/educator pages cited and are safe to adapt; confirm exact kit contents against the live pages before publishing specifics.*
+*Note: module details are drawn from the public vendor/educator pages cited and are safe to adapt — confirm exact kit contents against the live pages before publishing specifics.*
