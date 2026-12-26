@@ -126,6 +126,9 @@
     .card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; line-height: 1.25; margin-bottom: 8px; }
     .card .desc { color: var(--muted); font-size: 0.88rem; flex: 1; }
     .card .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+    .tree-link { display: inline-block; font-family: 'Space Mono', monospace; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); margin: 0 0 14px; }
+    .tree-link:hover { text-decoration: underline; }
+    .card, .store-card { scroll-margin-top: 90px; }
     .badge { font-size: 0.72rem; color: var(--muted2); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; }
     .card .foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; gap: 12px; }
     .price { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.28rem; }
@@ -282,7 +285,7 @@
     <div class="section-head">
       <div class="kicker">The Shop</div>
       <h2>Curated kits, gear &amp; reagents</h2>
-      <p>Everything here is chosen for learning at home, in classrooms, and in community biolabs. Prices are indicative and set by each vendor &mdash; tap through for the live price and to buy.</p>
+      <p>Everything here is chosen for learning at home, in classrooms, and in community biolabs. Prices are indicative and set by each vendor &mdash; tap through for the live price and to buy. Each card links to the skill that it teaches. For a full parts list at three scales, from one box to a shipping container, see <a href="https://crablaboratory.com/#box" target="_blank" rel="noopener" style="color:var(--teal)">Crab Laboratory</a>.</p>
     </div>
     <div class="filters" id="filters">
       <button class="filter active" data-cat="all">All</button>
@@ -299,7 +302,7 @@
     <div class="section-head">
       <div class="kicker">From Cellsius &middot; Secure checkout</div>
       <h2>Cellsius kits &amp; courses</h2>
-      <p>Our own lab kits &mdash; one for each tier of the skill tree &mdash; assembled and shipped by Biopunk Lab, plus the course and handbook. Bought here directly with secure card payment. Start at Tier I and climb, or jump to the Complete Lab.</p>
+      <p>Our own lab kits &mdash; one for each tier of the skill tree &mdash; assembled and shipped by Biopunk Lab, plus the course and handbook. Bought here directly with secure card payment. Start at Tier I and climb, or jump to the Complete Lab. The kits do not include a thermocycler, incubator, centrifuge or pipettes: find those in the shop above.</p>
     </div>
     <div class="store-groups" id="storeGrid"></div>
     <div class="stripe-note">
@@ -441,28 +444,37 @@
 
     /* ═══ CATALOG (affiliate) ═══ */
     const PRODUCTS = [
-      // KITS — The ODIN
-      { id:'k-genlab', cat:'kits', art:'genlab', tag:'Bestseller', name:'Genetic Engineering Home Lab', vendor:'The ODIN', href:'https://www.the-odin.com/genetic-engineering-home-lab-kit/', price:169, desc:'The complete starter lab. Modify bacteria to express a fluorescent protein and watch your own edit glow.', badges:['Beginner','E. coli K-12','Reusable gear'] },
-      { id:'k-crispr', cat:'kits', art:'crispr', tag:'Popular', name:'Bacterial CRISPR Editing Kit', vendor:'The ODIN', href:'https://www.the-odin.com/crispr-kit/', price:85, desc:'Make a precise, targeted edit to a bacterial gene using Cas9. Learn how genome editing really works.', badges:['Intermediate','Cas9 + gRNA'] },
-      { id:'k-yeast', cat:'kits', art:'yeast', tag:'Kit', name:'Fluorescent Yeast Kit', vendor:'The ODIN', href:'https://www.the-odin.com/', price:49, desc:'Transform baker’s yeast to glow green under UV. A gentle, food-safe intro to genetic transformation.', badges:['Beginner','S. cerevisiae'] },
-      { id:'k-glow', cat:'kits', art:'glow', tag:'Kit', name:'Bioluminescent Bacteria Kit', vendor:'The ODIN', href:'https://www.the-odin.com/', price:39, desc:'Culture naturally glowing marine bacteria and watch them light up the dark. Pure wonder, no modification.', badges:['Beginner','Non-GMO'] },
-      { id:'k-plant', cat:'kits', art:'plant', tag:'Kit', name:'Plant Genetic Engineering Kit', vendor:'The ODIN', href:'https://www.the-odin.com/', price:99, desc:'Use Agrobacterium to introduce new DNA into plant tissue — the method behind modern crop science.', badges:['Intermediate','Tissue culture'] },
-      { id:'k-microbe', cat:'kits', art:'microbe', tag:'Kit', name:'Microbiology Starter Kit', vendor:'The ODIN', href:'https://www.the-odin.com/', price:45, desc:'Pour plates, streak samples, and culture the invisible world around you. The perfect first step.', badges:['Beginner','Ages 12+'] },
+      // KITS — The ODIN, Amino Labs, miniPCR bio. Prices read from each maker's catalogue, Dec 2026.
+      { id:'k-genlab', cat:'kits', art:'genlab', tag:'Bestseller', name:'Bioengineering 101 Lab Kit & Course', vendor:'The ODIN', href:'https://the-odin.com/products/bioengineering-101-lab-kit-course', price:199.99, tree:'plasmid-insertion', desc:'A starter kit with a course. Transform bacteria at home, then edit a gene with CRISPR. The full kit with tools costs $349.', badges:['Beginner','Course included'] },
+      { id:'k-crispr', cat:'kits', art:'crispr', tag:'Popular', name:'CRISPR Bacteria Gene Editing Kit', vendor:'The ODIN', href:'https://the-odin.com/products/crispr-kit', price:149, tree:'crispr', desc:'Make a precise, targeted edit to a bacterial gene using Cas9. Learn how genome editing really works.', badges:['Intermediate','Cas9 + gRNA'] },
+      { id:'k-yeast', cat:'kits', art:'yeast', tag:'Kit', name:'Yeast Engineer-it Kit', vendor:'Amino Labs', href:'https://amino.bio/products/yeast-engineer-it-kit-for-genetic-engineering', price:52, tree:'protein-induction', desc:'Add green fluorescent DNA to baker’s yeast and see the colour change. A gentle intro to genetic transformation.', badges:['Beginner','S. cerevisiae'] },
+      { id:'k-glow', cat:'kits', art:'glow', tag:'Kit', name:'Glow-in-the-Dark Bacteria Kit', vendor:'The ODIN', href:'https://the-odin.com/products/gfp-bacteria', price:49.99, tree:'plasmid-insertion', desc:'Give bacteria a jellyfish gene for green fluorescent protein. The colonies glow on the plate the next day.', badges:['Beginner','GFP'] },
+      { id:'k-engineer', cat:'kits', art:'cells', tag:'Kit', name:'Engineer-it Kit', vendor:'Amino Labs', href:'https://amino.bio/products/engineer-it-kit', price:48, tree:'plasmid-insertion', desc:'All the ingredients for one bacterial transformation. The bacteria make a colour pigment that you can see.', badges:['Beginner','1 team'] },
+      { id:'k-plant', cat:'kits', art:'plant', tag:'Kit', name:'Plant Pigment Engineering Kit', vendor:'The ODIN', href:'https://the-odin.com/products/plant-kit', price:99, tree:'plant-tissue-culture', desc:'Engineer a plant to change its pigment in an experiment that takes several weeks.', badges:['Intermediate','Several weeks'] },
+      { id:'k-microbe', cat:'kits', art:'microbe', tag:'Kit', name:'Streak-it Kit', vendor:'Amino Labs', href:'https://amino.bio/products/streak-it-kit', price:66, tree:'sterile-technique', desc:'Streak plates, isolate single colonies, and grow yeast and E. coli. The perfect first step.', badges:['Beginner','Yeast + E. coli'] },
+      { id:'k-biobits', cat:'kits', art:'glow', tag:'Classroom', name:'BioBits Central Dogma Kit', vendor:'miniPCR bio', href:'https://www.minipcr.com/product/biobits-central-dogma/', price:109, tree:'cell-free', desc:'Freeze-dried cell-free reactions for a class. Add water and DNA, then watch the tubes glow. No live cells.', badges:['Cell-free','No cold chain'] },
+
+      // LAB STATIONS — the makers that the skill tree and Crab Laboratory also list
+      { id:'e-playground', cat:'equipment', art:'incubator', tag:'Station', name:'DNA Playground', vendor:'Amino Labs', href:'https://amino.bio/products/dna-playground', price:538, tree:'culturing-conditions', desc:'A small station that incubates plates and does the heat shock step. It has no thermocycler or centrifuge.', badges:['Home edition','30/37/42°C'] },
+      { id:'e-bluegel', cat:'equipment', art:'gel', tag:'Gear', name:'blueGel Electrophoresis', vendor:'miniPCR bio', href:'https://www.minipcr.com/product/bluegel-electrophoresis-with-built-in-illuminator/', price:309, tree:'gel-electrophoresis', desc:'A gel box with a built-in power supply and blue-light illuminator. Watch the bands move in real time.', badges:['Blue light','No UV'] },
+      { id:'e-mini16', cat:'equipment', art:'incubator', tag:'Gear', name:'mini16X Thermal Cycler', vendor:'miniPCR bio', href:'https://www.minipcr.com/product/minipcr-mini16x-thermal-cycler/', price:835, tree:'thermocycler', desc:'A 16-well PCR machine that fits in one hand. Pair it with the PCR & Gel Analysis Kit below.', badges:['16 wells','Heated lid'] },
+      { id:'e-labbox', cat:'equipment', art:'box', tag:'Station', name:'Lab in a Box Kit #2', vendor:'miniPCR bio', href:'https://www.minipcr.com/product/minipcr-lab-in-a-box-kit-2-x/', price:1208, tree:'pcr', desc:'One carrying case with a thermal cycler, a blueGel and three pipettes. It has no centrifuge.', badges:['8 or 16 wells','3 pipettes'] },
+      { id:'e-bento', cat:'equipment', art:'box', tag:'Station', name:'Bento Lab', vendor:'Bento Bio', href:'https://bento.bio/product/bento-lab', price:1599, tree:'thermocycler', desc:'Thermocycler, centrifuge, gel box and blue-light transilluminator in one 3.5 kg case. Pipettes are not included.', badges:['32 wells','All-in-one'] },
 
       // EQUIPMENT — Amazon
-      { id:'e-pipette', cat:'equipment', art:'pipette', tag:'Gear', name:'Adjustable Micropipette Set', vendor:'Amazon', amazon:'adjustable micropipette set 2-20ul 20-200ul with tips', price:95, desc:'Two precision micropipettes plus tips. The single most useful tool on any molecular bench.', badges:['Includes tips','Calibrated'] },
-      { id:'e-centrifuge', cat:'equipment', art:'centrifuge', tag:'Gear', name:'Mini Benchtop Centrifuge', vendor:'Amazon', amazon:'mini benchtop centrifuge lab 6 tube usb', price:129, desc:'Compact 6-tube centrifuge for spinning down samples. Quiet and built for the home or classroom.', badges:['6 tubes','USB'] },
-      { id:'e-incubator', cat:'equipment', art:'incubator', tag:'Gear', name:'Dry Bath Incubator', vendor:'Amazon', amazon:'dry bath incubator lab digital heat block', price:149, desc:'Hold cultures and reactions at a steady 25–100°C. Essential for transformations and enzyme work.', badges:['Digital','±0.5°C'] },
-      { id:'e-gel', cat:'equipment', art:'gel', tag:'Gear', name:'Gel Electrophoresis Kit', vendor:'Amazon', amazon:'gel electrophoresis kit education dna power supply', price:179, desc:'Visualize and separate DNA by size. Includes gel box and power supply to run your first gel.', badges:['Full set','Safe dye'] },
-      { id:'e-microscope', cat:'equipment', art:'microscope', tag:'Gear', name:'Digital USB Microscope', vendor:'Amazon', amazon:'digital usb microscope 1000x', price:89, desc:'Up to 1000× straight to your screen. See cells, colonies, and microorganisms in vivid detail.', badges:['1000×','Records'] },
-      { id:'e-box', cat:'equipment', art:'box', tag:'Gear', name:'Still-Air Work Box', vendor:'Amazon', amazon:'still air box sterile glovebox', price:65, desc:'A simple enclosure that keeps contamination out while you work with cultures.', badges:['Sterile technique'] },
+      { id:'e-pipette', cat:'equipment', art:'pipette', tag:'Gear', name:'Adjustable Micropipette Set', vendor:'Amazon', amazon:'adjustable micropipette set 2-20ul 20-200ul with tips', price:95, tree:'micropipette', desc:'Two precision micropipettes plus tips. The single most useful tool on any molecular bench.', badges:['Includes tips','Calibrated'] },
+      { id:'e-centrifuge', cat:'equipment', art:'centrifuge', tag:'Gear', name:'Mini Benchtop Centrifuge', vendor:'Amazon', amazon:'mini benchtop centrifuge lab 6 tube usb', price:129, tree:'centrifuge', desc:'Compact 6-tube centrifuge for spinning down samples. Quiet and built for the home or classroom.', badges:['6 tubes','USB'] },
+      { id:'e-incubator', cat:'equipment', art:'incubator', tag:'Gear', name:'Dry Bath Incubator', vendor:'Amazon', amazon:'dry bath incubator lab digital heat block', price:149, tree:'culturing-conditions', desc:'Hold cultures and reactions at a steady 25–100°C. Essential for transformations and enzyme work.', badges:['Digital','±0.5°C'] },
+      { id:'e-gel', cat:'equipment', art:'gel', tag:'Gear', name:'Gel Electrophoresis Kit', vendor:'Amazon', amazon:'gel electrophoresis kit education dna power supply', price:179, tree:'gel-electrophoresis', desc:'Visualize and separate DNA by size. Includes gel box and power supply to run your first gel.', badges:['Full set','Safe dye'] },
+      { id:'e-microscope', cat:'equipment', art:'microscope', tag:'Gear', name:'Digital USB Microscope', vendor:'Amazon', amazon:'digital usb microscope 1000x', price:89, tree:'microscopy', desc:'Up to 1000× straight to your screen. See cells, colonies, and microorganisms in vivid detail.', badges:['1000×','Records'] },
+      { id:'e-box', cat:'equipment', art:'box', tag:'Gear', name:'Still-Air Work Box', vendor:'Amazon', amazon:'still air box sterile glovebox', price:65, tree:'sterile-workspace', desc:'A simple enclosure that keeps contamination out while you work with cultures.', badges:['Sterile technique'] },
 
       // SUPPLIES — Amazon / ODIN
-      { id:'s-plate', cat:'supplies', art:'plate', tag:'Refill', name:'LB Agar Plates (10-pack)', vendor:'Amazon', amazon:'lb agar plates prepoured sterile 10 pack', price:15, desc:'Pre-poured, sterile nutrient plates ready for streaking and culturing bacteria.', badges:['Sterile','10 plates'] },
-      { id:'s-cells', cat:'supplies', art:'cells', tag:'Refill', name:'Competent E. coli (K-12)', vendor:'The ODIN', href:'https://www.the-odin.com/', price:25, desc:'Lab-standard, non-pathogenic competent cells ready to take up new DNA. Shipped cold.', badges:['BSL-1','Ready'] },
-      { id:'s-dish', cat:'supplies', art:'dish', tag:'Refill', name:'Sterile Petri Dishes (20)', vendor:'Amazon', amazon:'sterile petri dishes 90mm 20 pack', price:9, desc:'Twenty sterile, disposable 90 mm dishes for pouring your own plates.', badges:['90 mm','Sterile'] },
-      { id:'s-loop', cat:'supplies', art:'loop', tag:'Refill', name:'Inoculation Loops (25)', vendor:'Amazon', amazon:'inoculation loops sterile disposable 25', price:7, desc:'Pre-sterilized single-use loops for picking colonies and streaking plates.', badges:['Sterile','25-pack'] },
-      { id:'s-broth', cat:'supplies', art:'broth', tag:'Refill', name:'LB Broth Mix (makes 1L)', vendor:'Amazon', amazon:'lb broth powder miller lennox', price:12, desc:'Just add water and sterilize. Makes 1 liter of rich liquid growth medium.', badges:['Makes 1 L','Powder'] },
+      { id:'s-plate', cat:'supplies', art:'plate', tag:'Refill', name:'LB Agar Plates (10-pack)', vendor:'Amazon', amazon:'lb agar plates prepoured sterile 10 pack', price:15, tree:'media-plates', desc:'Pre-poured, sterile nutrient plates ready for streaking and culturing bacteria.', badges:['Sterile','10 plates'] },
+      { id:'s-cells', cat:'supplies', art:'cells', tag:'Refill', name:'R&R Competent Cells Kit (10)', vendor:'Amino Labs', href:'https://amino.bio/products/r-r-ultra-competent-cells-transformation-kit', price:59, tree:'plasmid-insertion', desc:'Ten transformation reactions. The kit stays stable in a refrigerator, so you do not need a −80°C freezer.', badges:['10 reactions','Fridge-stable'] },
+      { id:'s-dish', cat:'supplies', art:'dish', tag:'Refill', name:'Sterile Petri Dishes (20)', vendor:'Amazon', amazon:'sterile petri dishes 90mm 20 pack', price:9, tree:'media-plates', desc:'Twenty sterile, disposable 90 mm dishes for pouring your own plates.', badges:['90 mm','Sterile'] },
+      { id:'s-loop', cat:'supplies', art:'loop', tag:'Refill', name:'Inoculation Loops (25)', vendor:'Amazon', amazon:'inoculation loops sterile disposable 25', price:7, tree:'sterile-technique', desc:'Pre-sterilized single-use loops for picking colonies and streaking plates.', badges:['Sterile','25-pack'] },
+      { id:'s-broth', cat:'supplies', art:'broth', tag:'Refill', name:'LB Broth Mix (makes 1L)', vendor:'Amazon', amazon:'lb broth powder miller lennox', price:12, tree:'media-plates', desc:'Just add water and sterilize. Makes 1 liter of rich liquid growth medium.', badges:['Makes 1 L','Powder'] },
       { id:'s-gloves', cat:'supplies', art:'gloves', tag:'Refill', name:'Nitrile Gloves (100)', vendor:'Amazon', amazon:'nitrile gloves powder free 100 count', price:11, desc:'Powder-free nitrile gloves to keep you and your experiments clean.', badges:['Powder-free','100 ct'] },
     ];
 
@@ -473,11 +485,11 @@
        set them to Biopunk Lab's real numbers before launch. */
     const DIRECT = [
       // ── Lab kits (physical, shipped) — one per curriculum tier ──
-      { id:'d-foundations', group:'Lab kits', tier:'Tier I · Foundations', art:'plate', name:'Foundations Lab Kit', price:75, unit:'', desc:'Everything for your first week at the bench: pre-poured agar plates, inoculation loops, LB broth, gloves, and the sterile-technique + culturing protocols. Pour, streak, and grow your first colonies.' },
-      { id:'d-glowlab', group:'Lab kits', tier:'Tier II · Genetic Engineering', art:'glow', name:'Glow Lab — Transformation + GFP', price:110, unit:'', desc:'Your first genetic modification. Competent E. coli, a fluorescent plasmid, selective plates, inducer, and a blue-light viewer — transform cells and watch them glow on demand.' },
-      { id:'d-crispr', group:'Lab kits', tier:'Tier III · Gene Editing', art:'crispr', name:'CRISPR Gene-Editing Kit', price:125, unit:'', desc:'Make a real, precise edit to a bacterial gene with Cas9, then select the edited colonies on antibiotic. Genome editing you can see and verify.' },
-      { id:'d-pcrgel', group:'Lab kits', tier:'Tier III · Gene Editing', art:'gel', name:'PCR & Gel Analysis Kit', price:140, unit:'', desc:'Copy and read DNA: a gel rig with power supply, agarose, a safe stain, ladder, and loading dye. Pair it with a thermocycler to amplify and confirm your fragments.' },
-      { id:'d-complete', group:'Lab kits', tier:'All three tiers · Best value', art:'box', name:'Complete Curriculum Lab', price:399, unit:'', desc:'The whole Cellsius path in one box — the Foundations, Glow Lab, CRISPR, and PCR/gel kits plus the printed Protocol Handbook. Our best value for a serious home or classroom bench.' },
+      { id:'d-foundations', group:'Lab kits', tier:'Tier I · Foundations', art:'plate', name:'Foundations Lab Kit', price:75, unit:'', tree:'sterile-technique', desc:'Everything for your first week at the bench: pre-poured agar plates, inoculation loops, LB broth, gloves, and the sterile-technique + culturing protocols. Pour, streak, and grow your first colonies.' },
+      { id:'d-glowlab', group:'Lab kits', tier:'Tier II · Genetic Engineering', art:'glow', name:'Glow Lab — Transformation + GFP', price:110, unit:'', tree:'plasmid-insertion', desc:'Your first genetic modification. Competent E. coli, a fluorescent plasmid, selective plates, inducer, and a blue-light viewer — transform cells and watch them glow on demand.' },
+      { id:'d-crispr', group:'Lab kits', tier:'Tier III · Gene Editing', art:'crispr', name:'CRISPR Gene-Editing Kit', price:125, unit:'', tree:'crispr', desc:'Make a real, precise edit to a bacterial gene with Cas9, then select the edited colonies on antibiotic. Genome editing you can see and verify.' },
+      { id:'d-pcrgel', group:'Lab kits', tier:'Tier III · Gene Editing', art:'gel', name:'PCR & Gel Analysis Kit', price:140, unit:'', tree:'gel-electrophoresis', desc:'Copy and read DNA: a gel rig with power supply, agarose, a safe stain, ladder, and loading dye. Pair it with a thermocycler to amplify and confirm your fragments.' },
+      { id:'d-complete', group:'Lab kits', tier:'All three tiers · Best value', art:'box', name:'Complete Curriculum Lab', price:399, unit:'', tree:'intro', desc:'The whole Cellsius path in one box — the Foundations, Glow Lab, CRISPR, and PCR/gel kits plus the printed Protocol Handbook. Our best value for a serious home or classroom bench.' },
       // ── Learn (digital / access, no shipping) ──
       { id:'d-course', group:'Learn & access', art:'course', name:'Cellsius Online Course', price:49, unit:'', desc:'Lifetime access to the full video and written course that walks the entire skill tree, from sterile technique to CRISPR. Learn at your own pace alongside any kit.' },
       { id:'d-handbook', group:'Learn & access', art:'handbook', name:'Protocol Handbook', price:19, unit:' · PDF', desc:'A 90-page illustrated field guide to every skill in the tree — sterile technique, transformation, CRISPR, gels, and more. Instant digital download.' },
@@ -489,7 +501,7 @@
       { t:'Tier I', name:'Foundations', blurb:'Get comfortable working with living cells and sterile technique.', skills:[
         { n:'Sterile technique', d:'Work clean, avoid contamination', prod:'k-microbe', tree:'sterile-technique' },
         { n:'Culturing microbes', d:'Grow bacteria on plates & broth', prod:'k-microbe', tree:'culturing-conditions' },
-        { n:'Using a microscope', d:'See the invisible world', prod:'e-microscope', tree:'' },
+        { n:'Using a microscope', d:'See the invisible world', prod:'e-microscope', tree:'microscopy' },
       ]},
       { t:'Tier II', name:'Genetic Engineering', blurb:'Move DNA between organisms and make cells do new things.', skills:[
         { n:'Bacterial transformation', d:'Get new DNA into a cell', prod:'k-genlab', tree:'plasmid-insertion' },
@@ -499,7 +511,7 @@
       { t:'Tier III', name:'Gene Editing & Beyond', blurb:'Edit genomes and analyse your results like a pro.', skills:[
         { n:'CRISPR gene editing', d:'Rewrite a gene, precisely', prod:'k-crispr', tree:'crispr' },
         { n:'PCR & gel analysis', d:'Copy and read DNA', prod:'e-gel', tree:'pcr' },
-        { n:'Plant engineering', d:'Beyond bacteria', prod:'k-plant', tree:'' },
+        { n:'Plant engineering', d:'Beyond bacteria', prod:'k-plant', tree:'plant-tissue-culture' },
       ]},
     ];
 
@@ -508,9 +520,10 @@
     const byId = id => PRODUCTS.find(p => p.id === id) || DIRECT.find(p => p.id === id);
     function buyHref(p) {
       if (p.amazon) return `https://www.amazon.com/s?k=${encodeURIComponent(p.amazon)}&tag=${encodeURIComponent(CONFIG.amazonTag)}`;
-      if (p.href) { let u = p.href; if (CONFIG.odinRef) u += (u.includes('?') ? '&' : '?') + CONFIG.odinRef; return u; }
+      if (p.href) { let u = p.href; if (CONFIG.odinRef && u.includes('the-odin.com')) u += (u.includes('?') ? '&' : '?') + CONFIG.odinRef; return u; }
       return '#';
     }
+    const treeLink = p => p.tree ? `<a class="tree-link" href="${CONFIG.skillTreeUrl}#${p.tree}" target="_blank" rel="noopener" onclick="track('tree-${p.tree}')">Skill tree: ${p.tree.replace(/-/g,' ')} ↗</a>` : '';
     function artHTML(p, cls) {
       if (p.image) return `<img class="ph" src="${p.image}" alt="${p.name}">`;
       const svg = ART[p.art] || ART.microbe;
@@ -522,13 +535,14 @@
       document.getElementById('productGrid').innerHTML = PRODUCTS
         .filter(p => filter==='all' || p.cat===filter)
         .map(p => `
-          <article class="card">
+          <article class="card" id="${p.id}">
             <div class="thumb"><span class="vendor">${p.vendor}</span>${artHTML(p)}</div>
             <div class="body">
               <div class="tag">${p.tag}</div>
               <h3>${p.name}</h3>
               <p class="desc">${p.desc}</p>
               <div class="meta">${p.badges.map(b=>`<span class="badge">${b}</span>`).join('')}</div>
+              ${treeLink(p)}
               <div class="foot">
                 <div class="price">${fmt(p.price)} <small>approx</small></div>
                 <a class="buy" href="${buyHref(p)}" target="_blank" rel="sponsored noopener" onclick="track('${p.id}')">Buy at ${p.vendor} ↗</a>
@@ -551,11 +565,12 @@
         g.items.push(p);
       });
       const card = p => `
-        <article class="store-card">
+        <article class="store-card" id="${p.id}">
           <div class="sc-art">${artHTML(p)}</div>
           ${p.tier ? `<span class="sc-tier">${p.tier}</span>` : ''}
           <h3>${p.name}</h3>
           <p>${p.desc}</p>
+          ${treeLink(p)}
           <div class="sc-foot">
             <div class="sc-price">${fmt(p.price)}<small>${p.unit||''}</small></div>
             <button class="pay" onclick="pay('${p.id}', this)">Buy now →</button>
@@ -612,6 +627,8 @@
     function track(id){ /* hook for analytics/affiliate click tracking */ }
 
     renderTree(); renderProducts(); renderStore();
+    // Cards are drawn by script, so a link to one (cellsius.org/#d-crispr) must scroll after the draw.
+    if (/^#[a-z]-[\w-]+$/.test(location.hash)) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
 
     // Stripe Checkout success return (?paid=1)
     if (new URLSearchParams(location.search).get('paid') === '1') {
