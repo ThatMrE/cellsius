@@ -21,9 +21,12 @@ const CONFIG = {
 - **Amazon:** sign up at affiliate-program.amazon.com, put your tag in `amazonTag`.
   Every Amazon product link is built as a search URL with your tag attached.
 - **The ODIN and other makers:** apply to their affiliate or referral program and
-  put any tracking parameter in `odinRef`. Check each ODIN product URL in the
-  `PRODUCTS` array. A few point at the ODIN shop root, because nobody confirmed
-  the exact product slug.
+  put any tracking parameter in `odinRef`. The site adds it to ODIN links only.
+  Each maker link in the `PRODUCTS` array goes to a product page. ODIN and Amino
+  Labs prices were read from their catalogues in December 2026.
+- **Skill tree links:** a product with a `tree` field shows a link to that node
+  of the skill tree. The skill tree links back to `cellsius.org/#<product id>`,
+  so keep the `d-…` product ids stable.
 
 ## 2. Product photos (replace the SVG illustrations)
 
